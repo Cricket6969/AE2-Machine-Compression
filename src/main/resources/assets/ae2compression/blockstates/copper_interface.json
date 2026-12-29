@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "ae2compression:block/copper_interface" }
+  }
+}

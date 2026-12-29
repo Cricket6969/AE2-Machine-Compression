@@ -17,7 +17,11 @@ final class Showcase {
     private static final View[] VIEWS = {
             new View("lineup", .5, 2.85, -7.5, .5, 42),
             new View("alloys", -6.1, 1.94, -2.45, -2.8, 36),
-            new View("metals", 6.35, 2.1, -2.6, 3.65, 36)
+            new View("metals", 6.35, 2.1, -2.6, 3.65, 36),
+            new View("providers", .5, 3.4, -7, .5, 42),
+            new View("interfaces", .5, 3.55, -7, .5, 40),
+            new View("interface-alloys", -6.1, 2.45, -2.55, -2.85, 35),
+            new View("machine-families", -1.65, 1.94, -3.55, .5, 32)
     };
     private static int frame, index;
 
@@ -34,6 +38,20 @@ final class Showcase {
                 player.closeContainer();
                 player.setGameMode(GameType.SPECTATOR);
                 if (view == VIEWS[0]) build(level, origin);
+                if (view.name.equals("providers")) {
+                    for (Tier t : Tier.enabled())
+                        level.setBlockAndUpdate(origin.offset(4 - t.ordinal(), 0, 0), t.provider().defaultBlockState());
+                }
+                if (view.name.equals("interfaces")) {
+                    for (Tier t : Tier.enabled())
+                        level.setBlockAndUpdate(origin.offset(4 - t.ordinal(), 0, 0), t.iface().defaultBlockState());
+                }
+                if (view.name.equals("machine-families")) {
+                    for (int x = -4; x <= 4; x++) level.removeBlock(origin.offset(x, 0, 0), false);
+                    level.setBlockAndUpdate(origin.east(), Tier.COPPER.block().defaultBlockState());
+                    level.setBlockAndUpdate(origin, Tier.DIAMOND.provider().defaultBlockState());
+                    level.setBlockAndUpdate(origin.west(), Tier.UNOBTAINIUM.iface().defaultBlockState());
+                }
                 double dx = view.x - view.targetX, dz = .35 - view.z;
                 player.teleportTo(level, origin.getX() + view.x, origin.getY() + view.eye - 1.62,
                         origin.getZ() + view.z, (float) Math.toDegrees(Math.atan2(dx, dz)),

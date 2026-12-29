@@ -25,13 +25,15 @@ public class LiveJei implements IModPlugin {
         var crafting = manager.createRecipeLookup(RecipeTypes.CRAFTING).get().map(RecipeHolder::id).toList();
         for (var tier : Tier.enabled()) {
             if (catalysts.stream().noneMatch(s -> s.is(tier.block().asItem()))
+                    || !crafting.contains(ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.interfaceId()))
+                    || !crafting.contains(ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.providerId()))
                     || !crafting.contains(ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.id())))
                 throw new AssertionError("Missing JEI crafting recipe or catalyst for " + tier);
         }
         long count = manager.createRecipeLookup(type).get().count();
         if (count < 15) throw new AssertionError("Missing JEI Inscriber recipes, found " + count);
         com.mojang.logging.LogUtils.getLogger().info("Verified {} JEI crafting recipes, {} catalysts and {} Inscriber recipes",
-                Tier.enabled().size(), Tier.enabled().size(), count);
+                3 * Tier.enabled().size(), Tier.enabled().size(), count);
         return true;
     }
 }

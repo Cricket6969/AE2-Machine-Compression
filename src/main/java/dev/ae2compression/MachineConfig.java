@@ -3,7 +3,7 @@ package dev.ae2compression;
 import java.util.EnumMap;
 import java.util.Arrays;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.util.StringRepresentable;
+import com.mojang.serialization.Codec;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -56,19 +56,33 @@ final class MachineConfig {
     static void register(IEventBus bus, ModContainer container) {
         var builder = new ModConfigSpec.Builder();
         for (Tier tier : Tier.values()) SETTINGS.put(tier, new MachineConfig(builder, tier));
+        ProviderConfig.define(builder);
+        InterfaceConfig.define(builder);
+        InterfaceLayout.register(container);
         container.registerConfig(ModConfig.Type.COMMON, builder.build());
         var conditions = DeferredRegister.create(NeoForgeRegistries.CONDITION_SERIALIZERS, Compression.ID);
         conditions.register("crafting_enabled", () -> CraftingEnabled.CODEC);
         conditions.register(bus);
     }
 
-    private record CraftingEnabled(Tier tier) implements ICondition {
-        static final MapCodec<CraftingEnabled> CODEC = StringRepresentable.fromEnum(Tier::values)
+    private record CraftingEnabled(String tier) implements ICondition {
+        static final MapCodec<CraftingEnabled> CODEC = Codec.STRING
                 .fieldOf("tier").xmap(CraftingEnabled::new, CraftingEnabled::tier);
 
         @Override public MapCodec<CraftingEnabled> codec() { return CODEC; }
         @Override public boolean test(IContext context) {
-            return Tier.enabled().contains(tier) && tier.active() && of(tier).recipe.get();
+            for (Tier t : Tier.enabled()) {
+                if (tier.equals(t.id())) return t.active() && of(t).recipe.get();
+                if (tier.equals(t.interfaceId())) {
+                    var iface = InterfaceConfig.of(t);
+                    return iface.enabled.get() && iface.recipe.get();
+                }
+                if (tier.equals(t.providerId())) {
+                    var provider = ProviderConfig.of(t);
+                    return provider.enabled.get() && provider.recipe.get();
+                }
+            }
+            return false;
         }
     }
 }

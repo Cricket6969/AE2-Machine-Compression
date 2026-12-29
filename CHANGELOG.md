@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0-beta.1
+
+- Added full-block ME Interfaces with 12–36 requests, three more per tier. A shared client preference selects 12, 18 or 36 requests per page. Every page remains active.
+- Added per-tier Interface availability, crafting and request capacity settings.
+- Added six full-block Pattern Providers and three optional Allthemodium tiers. Each upgrade requires two plain providers of the preceding tier.
+- Added per-tier pattern capacity, availability and recipe settings. The native menu displays up to 72 patterns per page and keeps all nine return slots accessible.
+- Split oversized Pattern Access Terminal updates into standard AE2 messages so full inventories above 128 patterns can synchronize.
+
 ## 1.4.0-beta.3
 
 First public beta for Minecraft 1.21.1 on NeoForge. This release introduces configurable machine tiers for Applied Energistics 2, starting with Inscribers.

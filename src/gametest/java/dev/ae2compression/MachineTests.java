@@ -113,12 +113,53 @@ public class MachineTests {
             h.assertTrue(Tier.enabled().contains(tier) == enabled && BuiltInRegistries.ITEM.containsKey(id) == enabled
                     && BuiltInRegistries.BLOCK.containsKey(id) == enabled && level.getRecipeManager().byKey(id).isPresent() == enabled,
                     "Optional tier registration " + tier);
+            var ifaceKey = ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.interfaceId());
+            h.assertTrue(BuiltInRegistries.ITEM.containsKey(ifaceKey) == enabled
+                    && BuiltInRegistries.BLOCK.containsKey(ifaceKey) == enabled
+                    && level.getRecipeManager().byKey(ifaceKey).isPresent() == enabled, "Interface registration " + tier);
+            var providerKey = ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.providerId());
+            h.assertTrue(BuiltInRegistries.ITEM.containsKey(providerKey) == enabled
+                    && BuiltInRegistries.BLOCK.containsKey(providerKey) == enabled
+                    && level.getRecipeManager().byKey(providerKey).isPresent() == enabled, "Provider registration " + tier);
             if (!enabled) continue;
             var material = i < 6 ? materials.get(i) : atmItem(metals.get(i - 6) + "_ingot");
             var block = i < 6 ? blocks.get(i) : atmItem(metals.get(i - 6) + "_block");
             var m = new ItemStack(material);
             var grid = new ArrayList<>(List.of(m, m, m, new ItemStack(previous), new ItemStack(block),
                     new ItemStack(previous), m, m, m));
+            var priorInterface = i == 0 ? AEBlocks.INTERFACE.stack() : new ItemStack(Tier.values()[i - 1].iface());
+            var interfaceGrid = CraftingInput.of(3, 3, List.of(m,m,m,m,priorInterface,m,m,m,m));
+            var upgradeInterface = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, interfaceGrid, level).orElseThrow();
+            var ifaceItem = upgradeInterface.value().assemble(interfaceGrid, level.registryAccess());
+            h.assertTrue(upgradeInterface.id().equals(ifaceKey) && ifaceItem.is(tier.iface().asItem()), "Interface upgrade " + tier);
+            priorInterface.set(DataComponents.CUSTOM_NAME, Component.literal("saved"));
+            h.assertFalse(upgradeInterface.value().matches(interfaceGrid, level), "Consumed named Interface");
+            h.setBlock(P, tier.iface());
+            InterfaceEntity iface = h.getBlockEntity(P);
+            var loot = Block.getDrops(iface.getBlockState(), level, iface.getBlockPos(), iface);
+            h.assertTrue(loot.size() == 1 && ItemStack.matches(ifaceItem, loot.getFirst())
+                    && iface.getConfig().size() == 12 + i * 3 && iface.getStorage().size() == 12 + i * 3,
+                    "Interface capacity or drops " + tier);
+            var providerGrid = new ArrayList<>(grid);
+            var prior = i == 0 ? AEBlocks.PATTERN_PROVIDER.asItem() : Tier.values()[i - 1].provider().asItem();
+            providerGrid.set(3, new ItemStack(prior));
+            providerGrid.set(5, new ItemStack(prior));
+            var providerInput = CraftingInput.of(3, 3, providerGrid);
+            var upgrade = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, providerInput, level).orElseThrow();
+            var providerItem = upgrade.value().assemble(providerInput, level.registryAccess());
+            h.assertTrue(upgrade.id().equals(providerKey) && providerItem.is(tier.provider().asItem())
+                    && providerItem.getCount() == 1, "Provider upgrade " + tier);
+            providerGrid.get(3).set(DataComponents.CUSTOM_NAME, Component.literal("saved"));
+            h.assertFalse(upgrade.value().matches(CraftingInput.of(3, 3, providerGrid), level), "Consumed named provider");
+            providerGrid.set(3, ItemStack.EMPTY);
+            h.assertFalse(upgrade.value().matches(CraftingInput.of(3, 3, providerGrid), level), "Single-provider bypass");
+            h.setBlock(P, tier.provider());
+            ProviderEntity provider = h.getBlockEntity(P);
+            var shell = Block.getDrops(provider.getBlockState(), level, provider.getBlockPos(), provider);
+            h.assertTrue(shell.size() == 1 && ItemStack.matches(providerItem, shell.getFirst())
+                    && provider.getLogic().getReturnInv().size() == 9
+                    && provider.getTerminalPatternInventory().size() == List.of(18,36,54,72,90,108,144,180,216).get(i),
+                    "Provider capacity or drops " + tier);
             var input = CraftingInput.of(3, 3, grid);
             var holder = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
             var crafted = holder.value().assemble(input, level.registryAccess());

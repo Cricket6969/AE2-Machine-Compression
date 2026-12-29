@@ -28,8 +28,8 @@ public final class Compression {
     public static final String ID = "ae2compression";
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
+    static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
 
     public static final Supplier<BlockEntityType<CombinedInscriberEntity>> ENTITY = ENTITIES.register("inscriber", () ->
             BlockEntityType.Builder.of(CombinedInscriberEntity::new,
@@ -41,7 +41,11 @@ public final class Compression {
     static final Supplier<CreativeModeTab> TAB = TABS.register("machines", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.ae2compression"))
             .icon(() -> new ItemStack(Tier.NETHERITE.block()))
-            .displayItems((parameters, output) -> Tier.enabled().stream().filter(Tier::active).forEach(tier -> output.accept(tier.block())))
+            .displayItems((parameters, output) -> {
+                for (Tier t : Tier.enabled()) if (t.active()) output.accept(t.block());
+                for (Tier t : Tier.enabled()) if (ProviderConfig.of(t).enabled.get()) output.accept(t.provider());
+                for (Tier t : Tier.enabled()) if (InterfaceConfig.of(t).enabled.get()) output.accept(t.iface());
+            })
             .build());
 
     static int recipeRevision;
@@ -52,7 +56,15 @@ public final class Compression {
             tier.registration = BLOCKS.register(tier.id(), () -> new InscriberBlock(Block.Properties.of()
                     .strength(3.5f, 6).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), tier));
             ITEMS.registerSimpleBlockItem(tier.registration);
+            tier.interfaceRegistration = BLOCKS.register(tier.interfaceId(), () -> new InterfaceBlock(tier));
+            ITEMS.register(tier.interfaceId(), () -> new appeng.block.AEBaseBlockItem(tier.iface(),
+                    new net.minecraft.world.item.Item.Properties()));
+            tier.providerRegistration = BLOCKS.register(tier.providerId(), () -> new ProviderBlock(tier));
+            ITEMS.register(tier.providerId(), () -> new appeng.block.AEBaseBlockItem(tier.provider(),
+                    new net.minecraft.world.item.Item.Properties()));
         }
+        ProviderRegistry.register(bus);
+        InterfaceRegistry.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -60,6 +72,8 @@ public final class Compression {
         TABS.register(bus);
         bus.addListener(Compression::capabilities);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            ProviderEntity.setup();
+            InterfaceEntity.setup();
             for (Tier tier : Tier.enabled()) {
                 int limit = MachineConfig.of(tier).cards.get();
                 if (tier.active() && limit > 0) Upgrades.add(AEItems.SPEED_CARD, tier.block(), limit);

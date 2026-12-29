@@ -48,6 +48,21 @@ public class LiveCheck {
         }
         var server = client.getSingleplayerServer();
         if (client.level == null || client.player == null || server == null || client.player.tickCount < 30) return;
+        if (stage == 9) {
+            client.getToasts().clear();
+            if (InterfaceCheck.tick(client, machine.north().west())) {
+                if (Tier.enabled().getLast().cardSlots() == 20 && JEI) {
+                    stage = 6;
+                    frames = 0;
+                } else finish(client);
+            }
+            return;
+        }
+        if (stage == 8) {
+            client.getToasts().clear();
+            if (ProviderCheck.tick(client, machine.north())) stage = 9;
+            return;
+        }
         if (stage == 6) {
             client.getToasts().clear();
             client.options.hideGui = true;
@@ -62,9 +77,11 @@ public class LiveCheck {
             if (!tab.getIconItem().is(Tier.NETHERITE.block().asItem())
                     || !tab.getDisplayName().getString().equals("AE2 Machine Compression")
                     || !tab.getDisplayItems().stream().map(ItemStack::getItem).toList().equals(
-                            Tier.enabled().stream().map(t -> t.block().asItem()).toList()))
+                            java.util.stream.Stream.concat(Tier.enabled().stream().map(t -> t.block().asItem()),
+                                    java.util.stream.Stream.concat(Tier.enabled().stream().map(t -> t.provider().asItem()),
+                                            Tier.enabled().stream().map(t -> t.iface().asItem()))).toList()))
                 throw new AssertionError("Wrong Creative tab icon, title or tier order");
-            LogUtils.getLogger().info("Verified Creative tab with {} tiers", tab.getDisplayItems().size());
+            LogUtils.getLogger().info("Verified Creative tab with {} machines", tab.getDisplayItems().size());
             var renderer = client.getItemRenderer();
             var icon = renderer.getModel(tab.getIconItem(), client.level, client.player, 0).getParticleIcon().contents().name();
             var ordinary = renderer.getModel(new ItemStack(Tier.NETHERITE.block()), client.level, client.player, 0)
@@ -155,10 +172,7 @@ public class LiveCheck {
                 if (!AEItems.SPEED_CARD.is(menu.getSlot(i).getItem()) || !AEItems.SPEED_CARD.is(be.stack(i))) throw new AssertionError("Missing card " + i);
             }
             LogUtils.getLogger().info("Verified fully upgraded {} and synchronized result", menu.tier());
-            if (menu.shownCards() == 20 && JEI) {
-                stage = 6;
-                frames = 0;
-            } else finish(client);
+            stage = 8;
             return;
         }
         if (stage == 4 && client.screen instanceof InscriberScreen screen) {
@@ -285,6 +299,16 @@ public class LiveCheck {
 
     // Exercise vanilla hover handling with a simulated pointer. Leave the user's OS cursor alone.
     @SubscribeEvent public static void hover(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
+        if (event.getScreen() instanceof TieredInterfaceScreen preview) {
+            event.setCanceled(true);
+            preview.render(event.getGuiGraphics(), 0, 0, 0);
+            return;
+        }
+        if (event.getScreen() instanceof ProviderScreen provider) {
+            event.setCanceled(true);
+            provider.render(event.getGuiGraphics(), 0, 0, 0);
+            return;
+        }
         if (!tooltip || !(event.getScreen() instanceof InscriberScreen screen)) return;
         var slot = screen.getMenu().getSlot(23);
         event.setCanceled(true);

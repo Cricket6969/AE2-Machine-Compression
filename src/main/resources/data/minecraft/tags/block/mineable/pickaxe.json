@@ -18,6 +18,42 @@
     {
       "id": "ae2compression:unobtainium_inscriber",
       "required": false
+    },
+    "ae2compression:copper_pattern_provider",
+    "ae2compression:iron_pattern_provider",
+    "ae2compression:gold_pattern_provider",
+    "ae2compression:diamond_pattern_provider",
+    "ae2compression:emerald_pattern_provider",
+    "ae2compression:netherite_pattern_provider",
+    {
+      "id": "ae2compression:allthemodium_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2compression:vibranium_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2compression:unobtainium_pattern_provider",
+      "required": false
+    },
+    "ae2compression:copper_interface",
+    "ae2compression:iron_interface",
+    "ae2compression:gold_interface",
+    "ae2compression:diamond_interface",
+    "ae2compression:emerald_interface",
+    "ae2compression:netherite_interface",
+    {
+      "id": "ae2compression:allthemodium_interface",
+      "required": false
+    },
+    {
+      "id": "ae2compression:vibranium_interface",
+      "required": false
+    },
+    {
+      "id": "ae2compression:unobtainium_interface",
+      "required": false
     }
   ]
 }

@@ -16,3 +16,6 @@ accelerationCards = 9
 accelerationCards = 252
 [unobtainium_inscriber]
 accelerationCards = 20
+
+[unobtainium_pattern_provider]
+patternSlots = 146

@@ -30,3 +30,24 @@ accelerationCards = 12
 [unobtainium_inscriber]
 processingTimePercent = 10000
 energyPercent = 10000
+
+[copper_pattern_provider]
+patternSlots = 20
+
+[iron_pattern_provider]
+craftingRecipe = false
+
+[gold_pattern_provider]
+enabled = false
+
+[diamond_pattern_provider]
+patternSlots = 9999
+
+[copper_interface]
+requestSlots = 17
+[iron_interface]
+enabled = false
+[gold_interface]
+craftingRecipe = false
+[diamond_interface]
+requestSlots = 9999

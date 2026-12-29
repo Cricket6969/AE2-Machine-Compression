@@ -2,7 +2,41 @@
 
 [Home](../README.md) / [Inscribers](Inscribers.md) / [Configuration](Configuration.md) / [KubeJS](KubeJS.md)
 
-## Machine configuration
+## ME Interfaces
+
+Each full-block Interface has a section in `config/ae2compression-common.toml`. Restart after changing these values.
+
+```toml
+[copper_interface]
+enabled = true
+craftingRecipe = true
+requestSlots = 12
+```
+
+- `enabled` controls placement, Creative visibility, network access and the default recipe.
+- `craftingRecipe` controls the supplied recipe independently. Disabling an intermediate recipe can block later upgrades.
+- `requestSlots` sets 1–36 request and storage pairs. See [tier defaults](../README.md#me-interfaces). Reducing capacity preserves excess entries in the block until capacity increases again. Breaking the block drops stored items.
+
+The layout button saves `interfacePageSize` in `config/ae2compression-client.toml`. Choose 12, 18 (default) or 36. This affects only the display on that client. AE2's original nine-slot Interface stays unchanged.
+
+## Pattern Providers
+
+Edit the provider sections in `config/ae2compression-common.toml`, separate from the Inscriber sections. For example, an Iron provider with two complete pages and a final page of two slots uses the following settings.
+
+```toml
+[iron_pattern_provider]
+enabled = true
+craftingRecipe = true
+patternSlots = 146
+```
+
+- `enabled` defaults to true. False disables new placement, the Creative listing, the supplied recipe, pattern advertising and external returns. Existing blocks can be opened or broken for recovery.
+- `craftingRecipe` defaults to true. False removes only the built-in recipe. Provide a replacement if higher tiers depend on it.
+- `patternSlots` accepts 1–252. See [tier defaults](../README.md#pattern-providers). Each page holds up to 72 patterns in six rows of twelve. The nine return slots appear below the patterns. On shorter screens they form a 3 × 3 grid beside the player inventory.
+
+Finish active jobs before resizing. When capacity decreases, the provider fills free slots with patterns from removed slots. It saves remaining patterns until a player opens the menu to collect them or breaks the block. Distribute matching settings to server and clients and restart both.
+
+## Inscriber configuration
 
 NeoForge creates `config/ae2compression-common.toml` on first launch. Pack authors should distribute the same common file to the server and clients. The server controls processing and recipes. Creative entries and JEI use local settings. Restart both sides after edits. A recipe reload alone does not apply balance changes.
 

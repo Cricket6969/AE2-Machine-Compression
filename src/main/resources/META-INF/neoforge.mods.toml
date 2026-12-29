@@ -8,7 +8,10 @@ version="${version}"
 displayName="AE2 Machine Compression"
 logoFile="assets/ae2compression/tier_stack.png"
 logoBlur=false
-description="Parallel Inscribers for Applied Energistics 2 with three optional Allthemodium tiers."
+description="Tiered Inscribers, Pattern Providers and ME Interfaces for Applied Energistics 2 with optional Allthemodium tiers."
+
+[[mixins]]
+config="ae2compression.mixins.json"
 
 [[dependencies.ae2compression]]
 modId="minecraft"

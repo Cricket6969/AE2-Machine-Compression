@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/pattern_provider",
+  "textures": {
+    "all": "ae2compression:block/emerald_pattern_provider"
+  }
+}

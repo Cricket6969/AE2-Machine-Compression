@@ -49,6 +49,11 @@ public final class CompressionJeiPlugin implements IModPlugin {
     }
 
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGuiContainerHandler(TieredInterfaceScreen.class, new IGuiContainerHandler<TieredInterfaceScreen>() {
+            @Override public List<Rect2i> getGuiExtraAreas(TieredInterfaceScreen screen) {
+                return screen.extraAreas();
+            }
+        });
         registration.addGuiContainerHandler(InscriberScreen.class, new IGuiContainerHandler<InscriberScreen>() {
             @Override public List<Rect2i> getGuiExtraAreas(InscriberScreen screen) {
                 return screen.extraAreas();

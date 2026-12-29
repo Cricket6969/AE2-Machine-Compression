@@ -58,6 +58,14 @@ public final class Smoke {
             checkModel(client, client.getBlockRenderer().getBlockModel(state), id);
         checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(id, "inventory")), id);
 
+        var provider = ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.providerId());
+        for (var state : tier.provider().getStateDefinition().getPossibleStates())
+            checkModel(client, client.getBlockRenderer().getBlockModel(state), provider);
+        checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(provider, "inventory")), provider);
+        var iface = ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.interfaceId());
+        for (var state : tier.iface().getStateDefinition().getPossibleStates())
+            checkModel(client, client.getBlockRenderer().getBlockModel(state), iface);
+        checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(iface, "inventory")), iface);
         var stack = new ItemStack(tier.block());
         var lines = new ArrayList<Component>();
         stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, TooltipFlag.NORMAL);

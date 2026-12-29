@@ -2,7 +2,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = '1.4.0-beta.3'
+version = '1.5.0-beta.1'
 group = 'dev.ae2compression'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -34,6 +34,8 @@ neoForge {
             gameDirectory = file(smoke && panels ? 'build/panelRun' : smoke ? (atm ? 'build/atmSmokeRun' : 'build/smokeRun') : (atm ? 'run-atm' : 'run'))
             if (smoke && panels) {
                 programArguments.addAll('--width', '1190', '--height', '670')
+            } else if (smoke) {
+                programArguments.addAll('--width', '854', '--height', '480')
             }
         }
         server {

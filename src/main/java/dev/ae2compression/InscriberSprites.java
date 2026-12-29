@@ -65,9 +65,18 @@ public final class InscriberSprites implements SpriteSource {
                 return null;
             }
         });
-        var base = resources.getResource(ResourceLocation.parse("ae2:textures/block/inscriber.png")).orElseThrow();
+        registerFrames(resources, output, "inscriber", 64, Tier::id);
+        registerFrames(resources, output, "interface", 16, Tier::interfaceId);
+        for (String face : new String[]{"", "_alternate", "_alternate_front", "_alternate_arrow"}) {
+            registerFrames(resources, output, "pattern_provider" + face, 16, tier -> tier.providerId() + face);
+        }
+    }
+
+    private static void registerFrames(ResourceManager resources, Output output, String texture, int size,
+                                       java.util.function.Function<Tier, String> variant) {
+        var base = resources.getResource(ResourceLocation.parse("ae2:textures/block/" + texture + ".png")).orElseThrow();
         for (Tier tier : Tier.enabled()) {
-            var id = ResourceLocation.fromNamespaceAndPath(Compression.ID, "block/" + tier.id());
+            var id = ResourceLocation.fromNamespaceAndPath(Compression.ID, "block/" + variant.apply(tier));
             output.add(id, loader -> {
                 // loadSprite decodes a private image. The original sprite is never written to.
                 var sprite = loader.loadSprite(id, base);
@@ -82,8 +91,8 @@ public final class InscriberSprites implements SpriteSource {
                 };
                 for (int y = 0; y < image.getHeight(); y++) {
                     for (int x = 0; x < image.getWidth(); x++) {
-                        int u = x * 64 / sprite.width() % 64;
-                        int v = y * 64 / sprite.height() % 64;
+                        int u = x * size / sprite.width() % size;
+                        int v = y * size / sprite.height() % size;
                         if (trim(u, v)) {
                             boolean inner = v == 19 && u < 16 || u > 0 && u < 15 && v > 0 && v < 15;
                             image.setPixelRGBA(x, y, shade(image.getPixelRGBA(x, y), inner ? innerRim : frame));
@@ -95,7 +104,8 @@ public final class InscriberSprites implements SpriteSource {
         }
     }
 
-    // Coordinates in the AE2 19.2.20 UV sheet. Keep the recessed panels and fluix cores intact.
+    // These AE2 machines use the same pair of rims in the first 16x16 tile.
+    // Only the larger Inscriber sheet has additional frame strips below that tile.
     private static boolean trim(int x, int y) {
         if (y < 16 && x < 16) {
             int edge = Math.min(Math.min(x, 15 - x), Math.min(y, 15 - y));

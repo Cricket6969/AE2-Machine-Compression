@@ -39,6 +39,54 @@ public class PackTests {
         h.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void providerConfiguration(GameTestHelper h) {
+        var manager = h.getLevel().getRecipeManager();
+        var key = ResourceLocation.parse("ae2compression:copper_pattern_provider");
+        var recipe = (ShapedRecipe) manager.byKey(key).orElseThrow().value();
+        var q = new ItemStack(Items.QUARTZ);
+        var p = AEBlocks.PATTERN_PROVIDER.stack();
+        var input = CraftingInput.of(3, 3, List.of(q,q,q,p,new ItemStack(Items.COPPER_BLOCK),p,q,q,q));
+        h.assertTrue(recipe.matches(input, h.getLevel()), "KubeJS did not change provider material");
+        p.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("saved"));
+        h.assertFalse(recipe.matches(input, h.getLevel()), "Strict provider check lost");
+        for (var t : Tier.values()) {
+            var id = ResourceLocation.fromNamespaceAndPath(Compression.ID, t.providerId());
+            h.assertTrue(manager.byKey(id).isEmpty() == (t == Tier.IRON || t == Tier.GOLD), "Provider recipe " + t);
+            var pos = new BlockPos(4, 2, 4);
+            h.setBlock(pos, t.provider());
+            ProviderEntity be = h.getBlockEntity(pos);
+            int size = t == Tier.COPPER ? 20 : t == Tier.DIAMOND ? 252 : t.defaultPatterns;
+            h.assertTrue(be.enabled() == (t != Tier.GOLD) && be.getTerminalPatternInventory().size() == size
+                    && be.getLogic().getReturnInv().size() == 9, "Provider config " + t);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void interfaceConfiguration(GameTestHelper h) {
+        var manager = h.getLevel().getRecipeManager();
+        var key = ResourceLocation.parse("ae2compression:copper_interface");
+        var recipe = (ShapedRecipe) manager.byKey(key).orElseThrow().value();
+        var q = new ItemStack(Items.QUARTZ);
+        var p = AEBlocks.INTERFACE.stack();
+        var input = CraftingInput.of(3, 3, List.of(q,q,q,q,p,q,q,q,q));
+        h.assertTrue(recipe.matches(input, h.getLevel()), "KubeJS did not change Interface material");
+        p.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("saved"));
+        h.assertFalse(recipe.matches(input, h.getLevel()), "Strict Interface check lost");
+        for (var t : Tier.values()) {
+            var id = ResourceLocation.fromNamespaceAndPath(Compression.ID, t.interfaceId());
+            h.assertTrue(manager.byKey(id).isEmpty() == (t == Tier.IRON || t == Tier.GOLD), "Interface recipe " + t);
+            var pos = new BlockPos(4, 2, 4);
+            h.setBlock(pos, t.iface());
+            InterfaceEntity be = h.getBlockEntity(pos);
+            int size = t == Tier.COPPER ? 17 : t == Tier.DIAMOND ? 36 : t.defaultRequests();
+            h.assertTrue(be.enabled() == (t != Tier.IRON) && be.getConfig().size() == size
+                    && be.getStorage().size() == size, "Interface config " + t);
+        }
+        h.succeed();
+    }
+
     private static CombinedInscriberEntity place(GameTestHelper h, Tier tier) {
         var pos = new BlockPos(4, 2, 4);
         h.setBlock(pos, tier.block());

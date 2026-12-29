@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "MPM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "allthemodium:allthemodium_ingot"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2compression:netherite_interface",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:allthemodium_interface",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "allthemodium_interface"
+    }
+  ]
+}

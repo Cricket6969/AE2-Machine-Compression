@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/interface",
+  "textures": {
+    "all": "ae2compression:block/emerald_interface"
+  }
+}
