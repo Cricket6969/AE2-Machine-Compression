@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "allthemodium:allthemodium_ingot"
+    },
+    "B": {
+      "item": "allthemodium:allthemodium_block"
     },
     "P": {
       "type": "neoforge:components",

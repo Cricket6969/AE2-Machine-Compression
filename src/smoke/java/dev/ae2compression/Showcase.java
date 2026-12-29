@@ -21,7 +21,11 @@ final class Showcase {
             new View("providers", .5, 3.4, -7, .5, 42),
             new View("interfaces", .5, 3.55, -7, .5, 40),
             new View("interface-alloys", -6.1, 2.45, -2.55, -2.85, 35),
-            new View("machine-families", -1.65, 1.94, -3.55, .5, 32)
+            new View("machine-families", -1.65, 1.94, -3.55, .5, 32),
+            new View("processing-tiers", .5, 2.8, -7.5, .5, 40),
+            new View("network-tiers", .5, 2.65, -7.5, .5, 40),
+            new View("power-tiers", .5, 3.25, -7.5, .5, 40),
+            new View("crafting-cpu", -2.95, 2.45, -3.2, -.15, 33)
     };
     private static int frame, index;
 
@@ -52,10 +56,55 @@ final class Showcase {
                     level.setBlockAndUpdate(origin, Tier.DIAMOND.provider().defaultBlockState());
                     level.setBlockAndUpdate(origin.west(), Tier.UNOBTAINIUM.iface().defaultBlockState());
                 }
+                boolean cpu = view.name.equals("crafting-cpu");
+                if (cpu) {
+                    for (int x = -4; x <= 4; x++)
+                        for (int y = 3; y >= 0; y--) level.removeBlock(origin.offset(x, y, 0), false);
+                    level.setBlockAndUpdate(origin.west(), Tier.UNOBTAINIUM.processor().defaultBlockState());
+                    level.setBlockAndUpdate(origin, Tier.DIAMOND.processor().defaultBlockState());
+                    level.setBlockAndUpdate(origin.above(), AEBlocks.CRAFTING_STORAGE_256K.block().defaultBlockState());
+                    level.setBlockAndUpdate(origin.above().west(), Tier.UNOBTAINIUM.processor().defaultBlockState());
+                    level.setBlockAndUpdate(origin.south(), AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+                }
+                boolean rack = view.name.endsWith("-tiers");
+                boolean power = view.name.equals("power-tiers");
+                if (power) {
+                    for (Tier t : Tier.enabled()) {
+                        var base = origin.offset(4 - t.ordinal(), 0, 0);
+                        if (level.getBlockEntity(base) instanceof DriveEntity oldDrive) oldDrive.clearContent();
+                        for (int y = 0; y <= 3; y++)
+                            level.setBlockAndUpdate(base.above(y).south(), Blocks.GRAY_CONCRETE.defaultBlockState());
+                        level.setBlockAndUpdate(base, t.processor().defaultBlockState());
+                        level.setBlockAndUpdate(base.above(), t.chamber().defaultBlockState());
+                        level.setBlockAndUpdate(base.above(2), t.cell().defaultBlockState());
+                        level.setBlockAndUpdate(base.above(3), t.resonance().defaultBlockState()
+                                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,
+                                        net.minecraft.core.Direction.UP));
+                        var cell = (appeng.blockentity.networking.EnergyCellBlockEntity) level.getBlockEntity(base.above(2));
+                        cell.injectAEPower(cell.getAEMaxPower() * .6, appeng.api.config.Actionable.MODULATE);
+                    }
+                } else if (rack) {
+                    boolean network = view.name.equals("network-tiers");
+                    for (Tier t : Tier.enabled()) {
+                        var base = origin.offset(4 - t.ordinal(), 0, 0);
+                        for (int y = 0; y <= 2; y++)
+                            level.setBlockAndUpdate(base.above(y).south(), Blocks.GRAY_CONCRETE.defaultBlockState());
+                        if (network) level.setBlockAndUpdate(base.above(2).south(),
+                                AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+                        else level.setBlockAndUpdate(base.above(2).south(), Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+                        level.setBlockAndUpdate(base, (network ? t.drive() : t.charger()).defaultBlockState());
+                        level.setBlockAndUpdate(base.above(), (network ? t.port() : t.growth()).defaultBlockState());
+                        level.setBlockAndUpdate(base.above(2), (network ? t.wireless() : t.assembler()).defaultBlockState());
+                        if (level.getBlockEntity(base) instanceof DriveEntity drive) {
+                            for (int slot = 0; slot <= t.ordinal(); slot++)
+                                drive.getInternalInventory().setItemDirect(slot, appeng.core.definitions.AEItems.ITEM_CELL_1K.stack());
+                        }
+                    }
+                }
                 double dx = view.x - view.targetX, dz = .35 - view.z;
                 player.teleportTo(level, origin.getX() + view.x, origin.getY() + view.eye - 1.62,
                         origin.getZ() + view.z, (float) Math.toDegrees(Math.atan2(dx, dz)),
-                        (float) Math.toDegrees(Math.atan2(view.eye - .48, Math.hypot(dx, dz))));
+                        (float) Math.toDegrees(Math.atan2(view.eye - (cpu ? 1 : power ? 1.98 : rack ? 1.48 : .48), Math.hypot(dx, dz))));
             });
         }
         if (frame < 65) return false;

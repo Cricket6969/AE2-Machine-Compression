@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "allthemodium:unobtainium_ingot"
+    },
+    "B": {
+      "item": "allthemodium:unobtainium_block"
     },
     "P": {
       "type": "neoforge:components",

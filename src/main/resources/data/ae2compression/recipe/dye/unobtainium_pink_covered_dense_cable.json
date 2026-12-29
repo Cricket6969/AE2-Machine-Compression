@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CCC",
+    "CMC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2compression:unobtainium_fluix_covered_dense_cable"
+    },
+    "M": {
+      "tag": "c:dyes/pink"
+    }
+  },
+  "result": {
+    "id": "ae2compression:unobtainium_pink_covered_dense_cable",
+    "count": 8
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "unobtainium_dense_cables"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PBP",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_block"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2:charger",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:copper_charger",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "copper_charger"
+    }
+  ]
+}

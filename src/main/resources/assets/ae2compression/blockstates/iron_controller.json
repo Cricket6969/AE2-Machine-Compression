@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "state=offline,type=block": {
+      "model": "ae2compression:block/iron_controller"
+    },
+    "state=offline,type=column_x": {
+      "model": "ae2compression:block/iron_controller_column",
+      "x": 90,
+      "y": 90
+    },
+    "state=offline,type=column_y": {
+      "model": "ae2compression:block/iron_controller_column"
+    },
+    "state=offline,type=column_z": {
+      "model": "ae2compression:block/iron_controller_column",
+      "x": 90
+    },
+    "state=online,type=block": {
+      "model": "ae2compression:block/iron_controller_online"
+    },
+    "state=online,type=column_x": {
+      "model": "ae2compression:block/iron_controller_column_online",
+      "x": 90,
+      "y": 90
+    },
+    "state=online,type=column_y": {
+      "model": "ae2compression:block/iron_controller_column_online"
+    },
+    "state=online,type=column_z": {
+      "model": "ae2compression:block/iron_controller_column_online",
+      "x": 90
+    },
+    "state=conflicted,type=block": {
+      "model": "ae2compression:block/iron_controller_conflicted"
+    },
+    "state=conflicted,type=column_x": {
+      "model": "ae2compression:block/iron_controller_column_conflicted",
+      "x": 90,
+      "y": 90
+    },
+    "state=conflicted,type=column_y": {
+      "model": "ae2compression:block/iron_controller_column_conflicted"
+    },
+    "state=conflicted,type=column_z": {
+      "model": "ae2compression:block/iron_controller_column_conflicted",
+      "x": 90
+    },
+    "state=offline,type=inside_a": {
+      "model": "ae2compression:block/iron_controller_inside_a"
+    },
+    "state=online,type=inside_a": {
+      "model": "ae2compression:block/iron_controller_inside_a"
+    },
+    "state=conflicted,type=inside_a": {
+      "model": "ae2compression:block/iron_controller_inside_a_conflicted"
+    },
+    "state=offline,type=inside_b": {
+      "model": "ae2compression:block/iron_controller_inside_b"
+    },
+    "state=online,type=inside_b": {
+      "model": "ae2compression:block/iron_controller_inside_b"
+    },
+    "state=conflicted,type=inside_b": {
+      "model": "ae2compression:block/iron_controller_inside_b_conflicted"
+    }
+  }
+}

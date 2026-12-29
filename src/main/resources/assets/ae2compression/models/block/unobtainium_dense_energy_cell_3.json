@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/dense_energy_cell_3",
+  "textures": {
+    "all": "ae2compression:block/unobtainium_dense_energy_cell_3",
+    "particle": "ae2compression:block/unobtainium_dense_energy_cell_3"
+  }
+}

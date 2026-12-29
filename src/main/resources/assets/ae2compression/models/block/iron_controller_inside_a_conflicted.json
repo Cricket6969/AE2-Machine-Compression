@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/controller/controller_inside_a_conflicted",
+  "textures": {
+    "particle": "ae2compression:block/iron_controller",
+    "block": "ae2compression:block/iron_controller_inside_a_powered"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -35,7 +35,7 @@ public class LiveCheck {
     @SubscribeEvent public static void onTick(ClientTickEvent.Post event) {
         if (stage == 0) return;
         var client = Minecraft.getInstance();
-        if (++ticks > 2000) throw new AssertionError("Live check timeout stage " + stage + " screen " + client.screen
+        if (++ticks > 3200) throw new AssertionError("Live check timeout stage " + stage + " screen " + client.screen
                 + " batch " + observedBatch + " press " + observedPress);
         if (stage == 1) {
             stage = 2;
@@ -48,9 +48,19 @@ public class LiveCheck {
         }
         var server = client.getSingleplayerServer();
         if (client.level == null || client.player == null || server == null || client.player.tickCount < 30) return;
+        if (stage == 11) {
+            client.getToasts().clear();
+            if (CableGallery.capture(client, machine)) finish(client);
+            return;
+        }
         if (stage == 9) {
             client.getToasts().clear();
-            if (InterfaceCheck.tick(client, machine.north().west())) {
+            if (InterfaceCheck.tick(client, machine.north().west())) stage = 10;
+            return;
+        }
+        if (stage == 10) {
+            client.getToasts().clear();
+            if (ExpansionCheck.tick(client, machine.north().west())) {
                 if (Tier.enabled().getLast().cardSlots() == 20 && JEI) {
                     stage = 6;
                     frames = 0;
@@ -73,13 +83,32 @@ public class LiveCheck {
             if (JEI && !LiveJei.verify()) return;
             net.minecraft.world.item.CreativeModeTabs.tryRebuildTabContents(
                     client.level.enabledFeatures(), true, client.level.registryAccess());
+            if (Boolean.getBoolean("ae2compression.cableGallery")) {
+                machine = client.player.blockPosition();
+                stage = 11;
+                return;
+            }
             var tab = Compression.TAB.get();
+            var items = new java.util.ArrayList<net.minecraft.world.item.Item>();
+            for (var t : Tier.enabled()) items.add(t.block().asItem());
+            for (var t : Tier.enabled()) items.add(t.provider().asItem());
+            for (var t : Tier.enabled()) items.add(t.iface().asItem());
+            for (var family : Machine.values()) for (var t : Tier.enabled()) items.add(family.block(t).asItem());
+            for (var t : Tier.enabled()) items.add(NetworkRegistry.controller(t).asItem());
+            var cableItems = new java.util.ArrayList<net.minecraft.world.item.Item>();
+            for (var t : Tier.enabled()) for (boolean smart : new boolean[]{true, false}) {
+                var fluix = appeng.api.util.AEColor.TRANSPARENT;
+                cableItems.add(CableRegistry.item(t, smart, fluix));
+                for (var color : appeng.api.util.AEColor.values())
+                    if (color != fluix) cableItems.add(CableRegistry.item(t, smart, color));
+            }
+            var cables = Compression.CABLES.get();
+            if (!cables.getDisplayItems().stream().map(ItemStack::getItem).toList().equals(cableItems))
+                throw new AssertionError("Cable Creative tab contents");
+            LogUtils.getLogger().info("Verified cable tab with {} variants", cableItems.size());
             if (!tab.getIconItem().is(Tier.NETHERITE.block().asItem())
                     || !tab.getDisplayName().getString().equals("AE2 Machine Compression")
-                    || !tab.getDisplayItems().stream().map(ItemStack::getItem).toList().equals(
-                            java.util.stream.Stream.concat(Tier.enabled().stream().map(t -> t.block().asItem()),
-                                    java.util.stream.Stream.concat(Tier.enabled().stream().map(t -> t.provider().asItem()),
-                                            Tier.enabled().stream().map(t -> t.iface().asItem()))).toList()))
+                    || !tab.getDisplayItems().stream().map(ItemStack::getItem).toList().equals(items))
                 throw new AssertionError("Wrong Creative tab icon, title or tier order");
             LogUtils.getLogger().info("Verified Creative tab with {} machines", tab.getDisplayItems().size());
             var renderer = client.getItemRenderer();
@@ -91,17 +120,7 @@ public class LiveCheck {
             var screen = new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(
                     client.player, client.level.enabledFeatures(), true);
             client.setScreen(screen);
-            for (int i = 0; i < 10 && !screen.getCurrentPage().getVisibleTabs().contains(tab); i++) {
-                var button = screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b
-                        && b.getMessage().getString().equals(">")).findFirst().orElseThrow();
-                ((net.minecraft.client.gui.components.Button) button).onPress();
-            }
-            var page = screen.getCurrentPage();
-            if (!page.getVisibleTabs().contains(tab)) throw new AssertionError("Missing Creative tab");
-            int x = screen.getGuiLeft() + 27 * page.getColumn(tab) + 13;
-            int y = screen.getGuiTop() + (page.isTop(tab) ? -16 : screen.getYSize() + 12);
-            screen.mouseClicked(x, y, 0);
-            screen.mouseReleased(x, y, 0);
+            clickTab(screen, tab);
             stage = 7;
             frames = 0;
             return;
@@ -111,6 +130,17 @@ public class LiveCheck {
             if (++frames < 15) return;
             try (var shot = net.minecraft.client.Screenshot.takeScreenshot(client.getMainRenderTarget())) {
                 shot.writeToFile(new java.io.File("../tier-stack-creative.png"));
+            } catch (java.io.IOException e) { throw new RuntimeException(e); }
+            clickTab((net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen) client.screen, Compression.CABLES.get());
+            frames = 0;
+            stage = 12;
+            return;
+        }
+        if (stage == 12) {
+            client.getToasts().clear();
+            if (++frames < 15) return;
+            try (var shot = net.minecraft.client.Screenshot.takeScreenshot(client.getMainRenderTarget())) {
+                shot.writeToFile(new java.io.File("../cables-creative.png"));
             } catch (java.io.IOException e) { throw new RuntimeException(e); }
             client.setScreen(null);
             LogUtils.getLogger().info("Verified Tier Stack tab icon and separate Netherite item model");
@@ -214,7 +244,7 @@ public class LiveCheck {
 
     private static void reviewPanels(Minecraft client) {
         if (reviewIndex == REVIEW.length) {
-            if (Showcase.capture(client, machine)) finish(client);
+            if (Showcase.capture(client, machine)) stage = 11;
             return;
         }
         Tier tier = REVIEW[reviewIndex];
@@ -299,6 +329,11 @@ public class LiveCheck {
 
     // Exercise vanilla hover handling with a simulated pointer. Leave the user's OS cursor alone.
     @SubscribeEvent public static void hover(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
+        if (stage == 10 && event.getScreen() instanceof appeng.client.gui.AEBaseScreen<?> expanded) {
+            event.setCanceled(true);
+            expanded.render(event.getGuiGraphics(), 0, 0, 0);
+            return;
+        }
         if (event.getScreen() instanceof TieredInterfaceScreen preview) {
             event.setCanceled(true);
             preview.render(event.getGuiGraphics(), 0, 0, 0);
@@ -313,6 +348,21 @@ public class LiveCheck {
         var slot = screen.getMenu().getSlot(23);
         event.setCanceled(true);
         screen.render(event.getGuiGraphics(), screen.getGuiLeft() + slot.x + 8, screen.getGuiTop() + slot.y + 8, 0);
+    }
+
+    private static void clickTab(net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen screen,
+                                 net.minecraft.world.item.CreativeModeTab tab) {
+        for (int i = 0; i < 10 && !screen.getCurrentPage().getVisibleTabs().contains(tab); i++) {
+            var button = screen.children().stream().filter(c -> c instanceof net.minecraft.client.gui.components.Button b
+                    && b.getMessage().getString().equals(">")).findFirst().orElseThrow();
+            ((net.minecraft.client.gui.components.Button) button).onPress();
+        }
+        var page = screen.getCurrentPage();
+        if (!page.getVisibleTabs().contains(tab)) throw new AssertionError("Missing Creative tab");
+        int x = screen.getGuiLeft() + 27 * page.getColumn(tab) + 13;
+        int y = screen.getGuiTop() + (page.isTop(tab) ? -16 : screen.getYSize() + 12);
+        screen.mouseClicked(x, y, 0);
+        screen.mouseReleased(x, y, 0);
     }
 
     private static void finish(Minecraft client) {

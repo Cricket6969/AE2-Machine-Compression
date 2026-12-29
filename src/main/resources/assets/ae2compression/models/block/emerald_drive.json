@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:block/drive/drive_base",
+  "textures": {
+    "front": "ae2compression:block/emerald_drive",
+    "particle": "ae2compression:block/emerald_drive",
+    "side": "ae2compression:block/emerald_drive_side",
+    "top": "ae2compression:block/emerald_drive_top"
+  }
+}

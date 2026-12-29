@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/controller/controller_column_offline",
+  "textures": {
+    "particle": "ae2compression:block/diamond_controller",
+    "side": "ae2compression:block/diamond_controller_column",
+    "end": "ae2compression:block/diamond_controller"
+  }
+}

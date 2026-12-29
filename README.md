@@ -4,18 +4,20 @@
 
 Upgrade familiar Applied Energistics 2 machines to do more work in the same space. Each tier keeps the original machine's controls and adds a material accent. Pack authors can tune each tier independently.
 
-**[Download 1.5.0-beta.1](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.5.0-beta.1/ae2compression-1.5.0-beta.1.jar)** · [Release notes](CHANGELOG.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
+**[Download 1.6.0-beta.2](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.2/ae2compression-1.6.0-beta.2.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
+
+**New in 1.6.0-beta.2** — Eleven more machine families and [tiered dense cables](docs/Networks.md). Build a mixed-tier ME Controller with up to 68 channels per face, then connect it to your existing ME P2P tunnels. [See the in-game gallery](docs/Networks.md).
 
 ## Installation
 
 1. Set up **Minecraft Java 1.21.1** with **Java 21** and [NeoForge](https://neoforged.net/) 21.1.265 or newer in the 21.1 series. The tested loader is 21.1.265.
 2. Install [Applied Energistics 2 **19.2.20**](https://modrinth.com/mod/ae2/version/7Ac6mXbf) and its required [GuideME dependency](https://modrinth.com/mod/guideme/version/QeYKsstN) (tested with 21.1.22). The addon requires this exact AE2 version for its recipe matching.
-3. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.5.0-beta.1) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
+3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.2) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
 
 | Optional integration | Tested versions | What it adds |
 |---|---|---|
 | [Allthemodium](https://www.curseforge.com/minecraft/mc-mods/allthemodium) | 3.2.1 with GeckoLib 4.9.6 | Three more machine tiers. Install on both sides and keep installed in worlds using these blocks. |
-| [JEI](https://modrinth.com/mod/jei) | 19.76.1.484 with Mezz Config 0.7.6 | Browse crafting recipes and find compatible machines in AE2's Inscriber category. |
+| [JEI](https://modrinth.com/mod/jei) | 19.76.1.484 with Mezz Config 0.7.6 | Browse crafting recipes and find compatible machines in the Inscriber and Charger categories. |
 | [KubeJS](https://kubejs.com/) | NeoForge 2101.7.2-build.381 | Change crafting costs using standard server recipe events. |
 
 ## Machines
@@ -29,12 +31,92 @@ Choose from six tiers per machine, or nine with Allthemodium. Each family upgrad
 | [ME Interface](#me-interfaces) | Stocking requests | 12–27 | Up to 36 |
 | [Pattern Provider](#pattern-providers) | Encoded patterns | 18–108 | Up to 216 |
 | [Inscriber](#inscribers) | Batch size and speed | Up to 64 per batch | Up to 7 Acceleration Cards |
+| [ME Drive](#storage-and-wireless) | Storage cell slots | 20–70 | Up to 100 |
+| [ME IO Port](#storage-and-wireless) | Base transfer budget | 2–7× | Up to 10× |
+| [Wireless Access Point](#storage-and-wireless) | Added range before boosters | 16–96 blocks | Up to 144 blocks |
+| [Molecular Assembler](#crafting-and-growth) | Crafting progress per tick | 105–130% | Up to 145% |
+| [Growth Accelerator](#crafting-and-growth) | Growth attempts per interval | 2–7 | Up to 10 |
+| [Charger](#crafting-and-growth) | Items per charging recipe batch | 2–32 | Up to 64 |
+| [Crafting Co-Processing Unit](#crafting-cpus-and-power) | Additional parallel operations per block | 2–8 | Up to 16 |
+| [Energy Cell](#crafting-cpus-and-power) | Stored energy | 3.2–102.4 million AE | Up to 819.2 million AE |
+| [Vibration Chamber](#crafting-cpus-and-power) | Peak output before cards | 80–2,560 AE/t | Up to 20,480 AE/t |
+| [Crystal Resonance Generator](#crafting-cpus-and-power) | Passive generation | 40–1,280 AE/t | Up to 10,240 AE/t |
+| [ME Controller](#me-controllers-and-cables) | Channels per exposed face | 36–56 | Up to 68 |
+| [Dense Smart and Covered cables](#me-controllers-and-cables) | Channels per cable | 36–56 | Up to 68 |
+
+All fourteen machine families use the same upgrade pattern. Start with two plain AE2 machines for Copper. Every later upgrade consumes two plain machines of the preceding tier and produces one upgraded machine. Empty both machines first.
+
+| Left | Center | Right |
+|---|---|---|
+| Ingot or gem | Ingot or gem | Ingot or gem |
+| Previous machine | Material block | Previous machine |
+| Ingot or gem | Ingot or gem | Ingot or gem |
+
+Use the new tier's material for the center block and all six ingots or gems. The final Unobtainium tier costs 512 original machines across the full chain. [Tier defaults and settings](docs/Configuration.md#additional-machines) · [Recipe IDs](docs/KubeJS.md#additional-machines)
+
+### ME Controllers and cables
+
+![Original AE2 and nine tiers of Smart Dense cable, with matching controllers and drives](docs/images/cable-lineup.png)
+
+From left to right, the original AE2 Controller and Dense Smart Cable are followed by Copper through Unobtainium. The base limit increases by four channels per tier, from 32 to 68. Mixed controller multiblocks work within AE2's normal shape limits. Each exposed face uses its own controller's rating.
+
+**Build a route.** Use eight identical dense cables of the previous tier around the new material block. You get eight upgraded cables in the same color and style. Start with standard AE2 Dense Smart or Dense Covered cables. The separate **AE2 Machine Compression • Cables** Creative tab lists each tier in Fluix and all 16 dye colors. Recoloring keeps the material tier.
+
+**Check the whole route.** A Diamond cable limits a 68-channel run to 48. A standard dense segment brings it down to 32. Existing ME P2P tunnels adapt to the controller or cable on their outer face. Link them with the usual Memory Card. Their transport network still follows AE2's channel and power rules.
+
+| Mixed cable tiers and controller column | Smart cable loads |
+|---|---|
+| ![Connected branches with changes in diameter](docs/images/cable-junctions.png) | ![Unobtainium runs carrying 0, 17, 34, 51 and 68 channels](docs/images/cable-load.png) |
+
+[Full gallery and tier table](docs/Networks.md) · [Channel settings](docs/Configuration.md#network-infrastructure) · [Cable recipes](docs/KubeJS.md#controllers-and-cables)
+
+### Crafting CPUs and power
+
+![Crystal Resonance Generators, Energy Cells, Vibration Chambers and Crafting Co-Processing Units from Copper to Unobtainium](docs/images/power-tiers.png)
+
+**Crafting Co-Processing Units** save space inside a crafting CPU. An Unobtainium unit contributes the same parallel capacity as sixteen standard units. Co-processors help one job run more operations in parallel. Each independent crafting job still needs its own CPU and crafting storage.
+
+**Energy Cells** start with two plain, empty **AE2 Dense Energy Cells** for Copper. Each tier doubles capacity and item charging rate. Stored energy travels with a dismantled cell. Discharge cells before upgrading.
+
+**Vibration Chambers** adjust output to demand, keep the three AE2 card slots and get more energy from each fuel item. With default settings and no cards, one coal yields 8,800 AE at Copper and 20,000 AE at Unobtainium.
+
+**Crystal Resonance Generators** use AE2's selection rules. Only the strongest generator contributes power across a connected energy network. A lower tier takes over when the strongest is removed.
+
+| Mixed crafting CPU | Unobtainium Vibration Chamber |
+|---|---|
+| ![Two Unobtainium units and a Diamond unit with crafting storage](docs/images/crafting-cpu.png) | ![Chamber with Energy and Acceleration Cards, alongside JEI](docs/images/live-vibration_chamber.png) |
+
+[All nine tiers and configuration ranges](docs/Configuration.md#crafting-cpus-and-power)
+
+### Storage and wireless
+
+![Wireless Access Points, ME IO Ports and ME Drives in tier order](docs/images/network-tiers.png)
+
+**ME Drives** display up to 50 cells per page. All installed cells remain mounted while you browse. The ten physical bays show the first ten cells.
+
+**ME IO Ports** keep AE2's transfer direction, fullness settings and redstone control. **Wireless Access Points** keep terminal linking and accept two to ten stacks of Wireless Boosters.
+
+| ME Drive | Wireless Access Point |
+|---|---|
+| ![First page of a 100-cell Drive](docs/images/live-drive.png) | ![Ten slots for boosters with native terminal linking](docs/images/live-wireless_access_point.png) |
+
+### Crafting and growth
+
+![Molecular Assemblers, Growth Accelerators and Chargers in tier order](docs/images/processing-tiers.png)
+
+**Molecular Assemblers** work with encoded crafting patterns and Pattern Providers. Assemblers and IO Ports have 6–14 upgrade slots by default, arranged in columns of eight.
+
+| Molecular Assembler | ME IO Port |
+|---|---|
+| ![Assembler with fourteen upgrade slots](docs/images/live-molecular_assembler.png) | ![IO Port with fourteen upgrade slots](docs/images/live-io_port.png) |
+
+**Growth Accelerators** give eligible adjacent blocks more growth attempts at AE2's configured interval. **Chargers** process stacks of recipe ingredients and charge powered tools individually. Use the usual right-click interaction or automation. JEI lists the installed charging recipes.
 
 ### ME Interfaces
 
 ![Nine ME Interfaces from Copper through Unobtainium](docs/images/interfaces.png)
 
-Each full-block upgrade adds three stocking requests to AE2's original nine. Place a plain ME Interface in the center of the crafting grid and surround it with eight copper ingots. Repeat with the previous tier and the new material.
+Each full-block upgrade adds three stocking requests to AE2's original nine. Use two plain full-block ME Interfaces for Copper and two matching previous-tier Interfaces for each subsequent upgrade.
 
 | Tier | Requests | Tier | Requests | Allthemodium tiers | Requests |
 |---|---:|---|---:|---|---:|
@@ -103,7 +185,7 @@ These are default limits with sufficient power, ingredients and output space. Ea
 
 ## Modpack customization
 
-Edit `config/ae2compression-common.toml` after the first launch. Distribute matching settings to clients and servers, then restart both. Each tier has its own switches for machine availability and built-in crafting, plus settings for Interface requests, Pattern Provider storage or Inscriber performance.
+Edit `config/ae2compression-common.toml` after the first launch. Distribute matching settings to clients and servers, then restart both. Each tier has its own switches for machine availability and built-in crafting, plus settings specific to each machine.
 
 | Default Netherite • 4 slots | Custom Unobtainium • 20 slots |
 |---|---|

@@ -38,6 +38,22 @@ public enum Tier implements net.minecraft.util.StringRepresentable {
     public String interfaceId() { return name().toLowerCase(Locale.ROOT) + "_interface"; }
     public InterfaceBlock iface() { return interfaceRegistration.get(); }
     int defaultRequests() { return 12 + ordinal() * 3; }
+    public DriveBlock drive() { return (DriveBlock) Machine.DRIVE.block(this); }
+    public String driveId() { return Machine.DRIVE.id(this); }
+    public AssemblerBlock assembler() { return (AssemblerBlock) Machine.ASSEMBLER.block(this); }
+    public String assemblerId() { return Machine.ASSEMBLER.id(this); }
+    public PortBlock port() { return (PortBlock) Machine.PORT.block(this); }
+    public String portId() { return Machine.PORT.id(this); }
+    public GrowthBlock growth() { return (GrowthBlock) Machine.GROWTH.block(this); }
+    public String growthId() { return Machine.GROWTH.id(this); }
+    public ChargerBlock charger() { return (ChargerBlock) Machine.CHARGER.block(this); }
+    public String chargerId() { return Machine.CHARGER.id(this); }
+    public ProcessorBlock processor() { return (ProcessorBlock) Machine.PROCESSOR.block(this); }
+    public TieredCellBlock cell() { return (TieredCellBlock) Machine.CELL.block(this); }
+    public ChamberBlock chamber() { return (ChamberBlock) Machine.CHAMBER.block(this); }
+    public ResonanceBlock resonance() { return (ResonanceBlock) Machine.RESONANCE.block(this); }
+    public WirelessBlock wireless() { return (WirelessBlock) Machine.WIRELESS.block(this); }
+    public String wirelessId() { return Machine.WIRELESS.id(this); }
     public ProviderBlock provider() { return providerRegistration.get(); }
     public InscriberBlock block() { return registration.get(); }
 }

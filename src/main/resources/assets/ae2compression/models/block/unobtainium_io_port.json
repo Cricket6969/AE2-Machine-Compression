@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:block/io_port",
+  "textures": {
+    "front": "ae2compression:block/unobtainium_io_port",
+    "particle": "ae2compression:block/unobtainium_io_port",
+    "top": "ae2compression:block/unobtainium_io_port_top",
+    "side": "ae2compression:block/unobtainium_io_port_side"
+  }
+}

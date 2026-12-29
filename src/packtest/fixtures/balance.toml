@@ -51,3 +51,49 @@ enabled = false
 craftingRecipe = false
 [diamond_interface]
 requestSlots = 9999
+
+[copper_drive]
+cellSlots = 3
+[iron_drive]
+enabled = false
+[copper_molecular_assembler]
+upgradeSlots = 0
+speedPercent = 200
+[iron_molecular_assembler]
+craftingRecipe = false
+[copper_io_port]
+upgradeSlots = 999
+transferMultiplier = 5
+[copper_charger]
+batchSize = 9
+speedMultiplier = 4
+recipeAE = 2000
+[copper_growth_accelerator]
+speedMultiplier = 12
+baseAE = 15
+[copper_wireless_access_point]
+boosterSlots = 1
+bonusRange = 80
+energyPercent = 50
+[copper_crafting_accelerator]
+threads = 100
+[iron_crafting_accelerator]
+threads = 7
+[copper_dense_energy_cell]
+capacityAE = 1234567
+chargeRate = 789
+[copper_vibration_chamber]
+outputMultiplier = 3
+efficiencyPercent = 175
+[copper_crystal_resonance_generator]
+outputMultiplier = 11
+
+[copper_controller]
+channelsPerFace = 3
+idleAE = 7.5
+[copper_dense_cables]
+channels = 77
+[iron_controller]
+enabled = false
+[iron_dense_cables]
+craftingRecipe = false

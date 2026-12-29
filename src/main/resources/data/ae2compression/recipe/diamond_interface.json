@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:diamond_block"
     },
     "P": {
       "type": "neoforge:components",

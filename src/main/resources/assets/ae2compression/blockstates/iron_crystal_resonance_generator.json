@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator",
+      "x": 90,
+      "y": 270
+    },
+    "facing=down": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "ae2compression:block/iron_crystal_resonance_generator"
+    }
+  }
+}

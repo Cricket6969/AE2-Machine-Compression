@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_block"
     },
     "P": {
       "type": "neoforge:components",

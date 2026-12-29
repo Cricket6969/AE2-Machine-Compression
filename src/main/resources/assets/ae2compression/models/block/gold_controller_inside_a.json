@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/controller/controller_inside_a",
+  "textures": {
+    "particle": "ae2compression:block/gold_controller",
+    "all": "ae2compression:block/gold_controller_inside_a"
+  }
+}

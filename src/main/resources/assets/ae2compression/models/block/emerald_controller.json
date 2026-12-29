@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/controller/controller_block_offline",
+  "textures": {
+    "particle": "ae2compression:block/emerald_controller",
+    "all": "ae2compression:block/emerald_controller"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:block/io_port_on",
+  "textures": {
+    "front": "ae2compression:block/diamond_io_port_on",
+    "particle": "ae2compression:block/diamond_io_port_on",
+    "top": "ae2compression:block/diamond_io_port_on_top",
+    "side": "ae2compression:block/diamond_io_port_side"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CCC",
+    "CMC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2compression:emerald_fluix_covered_dense_cable"
+    },
+    "M": {
+      "tag": "c:dyes/black"
+    }
+  },
+  "result": {
+    "id": "ae2compression:emerald_black_covered_dense_cable",
+    "count": 8
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "emerald_dense_cables"
+    }
+  ]
+}

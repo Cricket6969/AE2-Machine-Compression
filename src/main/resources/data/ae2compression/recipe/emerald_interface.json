@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "minecraft:emerald"
+    },
+    "B": {
+      "item": "minecraft:emerald_block"
     },
     "P": {
       "type": "neoforge:components",

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PBP",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2compression:iron_wireless_access_point",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:gold_wireless_access_point",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "gold_wireless_access_point"
+    }
+  ]
+}

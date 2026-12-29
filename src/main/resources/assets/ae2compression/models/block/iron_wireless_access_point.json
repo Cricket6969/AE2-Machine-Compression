@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/wireless_access_point_chassis",
+  "textures": {
+    "base": "ae2compression:block/iron_wireless_access_point",
+    "particle": "ae2compression:block/iron_wireless_access_point"
+  },
+  "render_type": "minecraft:cutout"
+}

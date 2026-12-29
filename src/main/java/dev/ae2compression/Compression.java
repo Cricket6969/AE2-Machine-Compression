@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import appeng.api.AECapabilities;
 import appeng.api.upgrades.Upgrades;
+import appeng.api.util.AEColor;
 import appeng.core.definitions.AEItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -45,6 +46,23 @@ public final class Compression {
                 for (Tier t : Tier.enabled()) if (t.active()) output.accept(t.block());
                 for (Tier t : Tier.enabled()) if (ProviderConfig.of(t).enabled.get()) output.accept(t.provider());
                 for (Tier t : Tier.enabled()) if (InterfaceConfig.of(t).enabled.get()) output.accept(t.iface());
+                for (var machine : Machine.values()) for (Tier t : Tier.enabled())
+                    if (machine.enabled(t)) output.accept(machine.block(t));
+                for (Tier t : Tier.enabled()) if (NetworkRegistry.controllerEnabled(t)) output.accept(NetworkRegistry.controller(t));
+            })
+            .build());
+    static final Supplier<CreativeModeTab> CABLES = TABS.register("cables", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.ae2compression.cables"))
+            .icon(() -> new ItemStack(CableRegistry.item(Tier.DIAMOND, true, AEColor.TRANSPARENT)))
+            .displayItems((parameters, output) -> {
+                for (Tier tier : Tier.enabled()) {
+                    if (!CableSettings.enabled(tier)) continue;
+                    for (boolean smart : new boolean[]{true, false}) {
+                        output.accept(CableRegistry.item(tier, smart, AEColor.TRANSPARENT));
+                        for (var color : AEColor.values())
+                            if (color != AEColor.TRANSPARENT) output.accept(CableRegistry.item(tier, smart, color));
+                    }
+                }
             })
             .build());
 
@@ -53,6 +71,7 @@ public final class Compression {
     public Compression(IEventBus bus, net.neoforged.fml.ModContainer container) {
         MachineConfig.register(bus, container);
         for (Tier tier : Tier.enabled()) {
+            for (var machine : Machine.values()) machine.register(tier, BLOCKS, ITEMS);
             tier.registration = BLOCKS.register(tier.id(), () -> new InscriberBlock(Block.Properties.of()
                     .strength(3.5f, 6).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion(), tier));
             ITEMS.registerSimpleBlockItem(tier.registration);
@@ -65,6 +84,13 @@ public final class Compression {
         }
         ProviderRegistry.register(bus);
         InterfaceRegistry.register(bus);
+        DriveRegistry.register(bus);
+        AssemblerRegistry.register(bus);
+        ChargerRegistry.register(bus);
+        WirelessRegistry.register(bus);
+        PowerRegistry.register(bus);
+        NetworkRegistry.register(bus);
+        CableRegistry.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
@@ -74,6 +100,12 @@ public final class Compression {
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             ProviderEntity.setup();
             InterfaceEntity.setup();
+            DriveRegistry.setup();
+            AssemblerRegistry.setup();
+            ChargerRegistry.setup();
+            WirelessRegistry.setup();
+            PowerRegistry.setup();
+            NetworkRegistry.setup();
             for (Tier tier : Tier.enabled()) {
                 int limit = MachineConfig.of(tier).cards.get();
                 if (tier.active() && limit > 0) Upgrades.add(AEItems.SPEED_CARD, tier.block(), limit);

@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/growth_accelerator",
+  "textures": {
+    "side": "ae2compression:block/unobtainium_growth_accelerator",
+    "particle": "ae2compression:block/unobtainium_growth_accelerator",
+    "top": "ae2compression:block/unobtainium_growth_accelerator_top"
+  }
+}

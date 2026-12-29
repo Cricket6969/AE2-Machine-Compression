@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PBP",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "minecraft:netherite_block"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2compression:emerald_io_port",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:netherite_io_port",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "netherite_io_port"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "ae2compression:diamond_white_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_light_gray_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_gray_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_black_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_lime_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_yellow_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_orange_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_brown_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_red_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_pink_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_magenta_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_purple_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_blue_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_light_blue_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_cyan_smart_dense_cable"
+      },
+      {
+        "item": "ae2compression:diamond_green_smart_dense_cable"
+      }
+    ],
+    {
+      "tag": "ae2:can_remove_color"
+    }
+  ],
+  "result": {
+    "id": "ae2compression:diamond_fluix_smart_dense_cable",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "diamond_dense_cables"
+    }
+  ]
+}

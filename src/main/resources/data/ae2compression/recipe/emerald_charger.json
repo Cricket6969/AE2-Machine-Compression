@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PBP",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:emerald"
+    },
+    "B": {
+      "item": "minecraft:emerald_block"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2compression:diamond_charger",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:emerald_charger",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "emerald_charger"
+    }
+  ]
+}

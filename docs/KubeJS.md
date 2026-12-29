@@ -6,6 +6,50 @@
 
 The item, block and default crafting recipe share each ID. In each family the last three tiers require Allthemodium.
 
+### Controllers and cables
+
+Controller IDs use `ae2compression:<tier>_controller`. Cable IDs use `ae2compression:<tier>_<color>_<smart_or_covered>_dense_cable`. Use `fluix` for uncolored cable and Minecraft's dye names for colored cables. The bulk upgrade has the same ID as its output. The dye recipe starts with `dye/` and the cleaning recipe starts with `clean/` followed by the Fluix cable ID path.
+
+```js
+ServerEvents.recipes(event => {
+  event.replaceInput({id: 'ae2compression:copper_controller'}, 'minecraft:copper_ingot', 'minecraft:quartz')
+  event.replaceInput({id: 'ae2compression:copper_red_smart_dense_cable'}, 'minecraft:copper_block', 'minecraft:quartz_block')
+})
+```
+
+These edits keep the two standard Controllers and eight standard red Dense Smart Cables in the respective recipes. To change the color recipes separately, target IDs such as `ae2compression:dye/copper_red_smart_dense_cable` or `ae2compression:clean/copper_fluix_smart_dense_cable`.
+
+### Additional machines
+
+Use `ae2compression:<tier>_<family>` for blocks, items and built-in recipes. The tier names are `copper`, `iron`, `gold`, `diamond`, `emerald`, `netherite`, `allthemodium`, `vibranium` and `unobtainium`.
+
+| Family | Example ID |
+|---|---|
+| ME Drive | `ae2compression:copper_drive` |
+| Molecular Assembler | `ae2compression:iron_molecular_assembler` |
+| ME IO Port | `ae2compression:gold_io_port` |
+| Growth Accelerator | `ae2compression:diamond_growth_accelerator` |
+| Charger | `ae2compression:emerald_charger` |
+| Wireless Access Point | `ae2compression:netherite_wireless_access_point` |
+| Crafting Co-Processing Unit | `ae2compression:unobtainium_crafting_accelerator` |
+| Energy Cell | `ae2compression:copper_dense_energy_cell` |
+| Vibration Chamber | `ae2compression:vibranium_vibration_chamber` |
+| Crystal Resonance Generator | `ae2compression:allthemodium_crystal_resonance_generator` |
+
+Copper Energy Cells require two empty `ae2:dense_energy_cell` items. The strict ingredient prevents recipes from consuming a charged cell.
+
+This example changes the six copper ingots on the ten Copper recipes below and preserves the center copper block and both strict machine ingredients.
+
+```js
+ServerEvents.recipes(event => {
+  const families = ['drive', 'molecular_assembler', 'io_port', 'charger', 'growth_accelerator', 'wireless_access_point',
+    'crafting_accelerator', 'dense_energy_cell', 'vibration_chamber', 'crystal_resonance_generator']
+  families.forEach(machine => {
+    event.replaceInput({id: 'ae2compression:copper_' + machine}, 'minecraft:copper_ingot', 'minecraft:quartz')
+  })
+})
+```
+
 ### ME Interfaces
 
 ```text
@@ -20,7 +64,7 @@ ae2compression:vibranium_interface
 ae2compression:unobtainium_interface
 ```
 
-Change the eight surrounding ingredients while retaining the plain ME Interface in the center.
+Change the six copper ingots while retaining the copper block in the center and one plain ME Interface on each side.
 
 ```js
 ServerEvents.recipes(event => {

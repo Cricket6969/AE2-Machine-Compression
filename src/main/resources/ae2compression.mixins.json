@@ -3,6 +3,8 @@
   "minVersion": "0.8",
   "package": "dev.ae2compression.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["PatternTerminalMixin"],
+  "mixins": ["PatternTerminalMixin", "AssemblerMixin", "PortMixin", "WirelessMixin", "ResonanceMixin", "ChamberAccess", "ChamberMenuMixin",
+    "ControllerShapeMixin", "GridChannelMixin", "GridConnectionMixin", "ControllerPowerMixin", "RoutingMixin"],
+  "client": ["AssemblerPanelMixin", "AssemblerTitleMixin", "TieredCableStateMixin", "TieredCableModelMixin"],
   "injectors": { "defaultRequire": 1 }
 }

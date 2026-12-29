@@ -58,6 +58,18 @@ public final class Smoke {
             checkModel(client, client.getBlockRenderer().getBlockModel(state), id);
         checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(id, "inventory")), id);
 
+        var controller = ResourceLocation.fromNamespaceAndPath(Compression.ID, NetworkRegistry.controllerId(tier));
+        checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(controller, "inventory")), controller);
+        for (var state : NetworkRegistry.controller(tier).getStateDefinition().getPossibleStates())
+            checkModel(client, client.getBlockRenderer().getBlockModel(state), controller);
+        for (var color : appeng.api.util.AEColor.values()) for (boolean smart : new boolean[]{true, false}) {
+            var stack = new ItemStack(CableRegistry.item(tier, smart, color));
+            var model = client.getItemRenderer().getModel(stack, null, null, 0);
+            if (model == client.getModelManager().getMissingModel()
+                    || model.getParticleIcon(ModelData.EMPTY).contents().name().getPath().contains("missingno")
+                    || stack.getHoverName().getString().startsWith("item."))
+                throw new AssertionError("Missing cable model, sprite or translation " + stack);
+        }
         var provider = ResourceLocation.fromNamespaceAndPath(Compression.ID, tier.providerId());
         for (var state : tier.provider().getStateDefinition().getPossibleStates())
             checkModel(client, client.getBlockRenderer().getBlockModel(state), provider);
@@ -66,6 +78,26 @@ public final class Smoke {
         for (var state : tier.iface().getStateDefinition().getPossibleStates())
             checkModel(client, client.getBlockRenderer().getBlockModel(state), iface);
         checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(iface, "inventory")), iface);
+        for (var machine : Machine.values()) {
+            var key = ResourceLocation.fromNamespaceAndPath(Compression.ID, machine.id(tier));
+            var block = machine.block(tier);
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                var baked = client.getBlockRenderer().getBlockModel(state);
+                if (state.getBlock() instanceof ProcessorBlock && state.getValue(appeng.block.crafting.AbstractCraftingUnitBlock.FORMED)
+                        && !(baked instanceof appeng.client.render.crafting.LightBakedModel))
+                    throw new AssertionError("Missing connected crafting model " + state);
+                if (baked == client.getModelManager().getMissingModel()
+                        || baked.getParticleIcon(ModelData.EMPTY).contents().name().getPath().contains("missingno"))
+                    throw new AssertionError("Missing world model " + state);
+            }
+            checkModel(client, client.getModelManager().getModel(new ModelResourceLocation(key, "inventory")), key);
+            if (machine == Machine.CELL) {
+                var cell = (appeng.block.networking.EnergyCellBlockItem) block.asItem();
+                var charged = new ItemStack(cell);
+                cell.injectAEPower(charged, cell.getAEMaxPower(charged), appeng.api.config.Actionable.MODULATE);
+                checkModel(client, client.getItemRenderer().getModel(charged, null, null, 0), key.withSuffix("_4"));
+            }
+        }
         var stack = new ItemStack(tier.block());
         var lines = new ArrayList<Component>();
         stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, TooltipFlag.NORMAL);

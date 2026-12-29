@@ -125,13 +125,40 @@ public class MachineTests {
             var material = i < 6 ? materials.get(i) : atmItem(metals.get(i - 6) + "_ingot");
             var block = i < 6 ? blocks.get(i) : atmItem(metals.get(i - 6) + "_block");
             var m = new ItemStack(material);
+            ChannelTests.upgrades(h, tier, m, new ItemStack(block));
             var grid = new ArrayList<>(List.of(m, m, m, new ItemStack(previous), new ItemStack(block),
                     new ItemStack(previous), m, m, m));
+            for (Machine family : Machine.values()) {
+                var key = ResourceLocation.fromNamespaceAndPath(Compression.ID, family.id(tier));
+                var source = i == 0 ? BuiltInRegistries.ITEM.get(ResourceLocation.parse("ae2:" + family.suffix))
+                        : family.block(Tier.values()[i-1]).asItem();
+                var priorMachine = new ItemStack(source);
+                var input = CraftingInput.of(3, 3, List.of(m,m,m,priorMachine,new ItemStack(block),priorMachine.copy(),m,m,m));
+                var match = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+                var output = match.value().assemble(input, level.registryAccess());
+                h.assertTrue(match.id().equals(key) && output.is(family.block(tier).asItem()), "Upgrade " + key);
+                h.assertFalse(match.value().matches(CraftingInput.of(3, 3, List.of(m,m,m,m,priorMachine,m,m,m,m)), level),
+                        "Single-machine bypass " + key);
+                if (family == Machine.CELL) {
+                    priorMachine.set(AEComponents.STORED_ENERGY, 1.0);
+                    h.assertFalse(match.value().matches(input, level), "Consumed charged cell " + key);
+                    priorMachine.remove(AEComponents.STORED_ENERGY);
+                }
+                priorMachine.set(DataComponents.CUSTOM_NAME, Component.literal("saved"));
+                h.assertFalse(match.value().matches(input, level), "Consumed named " + key);
+                h.setBlock(P, family.block(tier));
+                var host = h.getBlockEntity(P);
+                h.assertTrue(host.getBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE), "Pickaxe tag " + key);
+                var drops = Block.getDrops(host.getBlockState(), level, host.getBlockPos(), host);
+                h.assertTrue(drops.size() == 1 && ItemStack.matches(output, drops.getFirst()), "Drops " + key);
+            }
             var priorInterface = i == 0 ? AEBlocks.INTERFACE.stack() : new ItemStack(Tier.values()[i - 1].iface());
-            var interfaceGrid = CraftingInput.of(3, 3, List.of(m,m,m,m,priorInterface,m,m,m,m));
+            var interfaceGrid = CraftingInput.of(3, 3, List.of(m,m,m,priorInterface,new ItemStack(block),priorInterface.copy(),m,m,m));
             var upgradeInterface = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, interfaceGrid, level).orElseThrow();
             var ifaceItem = upgradeInterface.value().assemble(interfaceGrid, level.registryAccess());
             h.assertTrue(upgradeInterface.id().equals(ifaceKey) && ifaceItem.is(tier.iface().asItem()), "Interface upgrade " + tier);
+            h.assertFalse(upgradeInterface.value().matches(CraftingInput.of(3, 3, List.of(m,m,m,m,priorInterface,m,m,m,m)), level),
+                    "Single-Interface bypass " + tier);
             priorInterface.set(DataComponents.CUSTOM_NAME, Component.literal("saved"));
             h.assertFalse(upgradeInterface.value().matches(interfaceGrid, level), "Consumed named Interface");
             h.setBlock(P, tier.iface());

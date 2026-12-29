@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PBP",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "ae2compression:copper_wireless_access_point",
+      "components": {},
+      "strict": true
+    }
+  },
+  "result": {
+    "id": "ae2compression:iron_wireless_access_point",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "iron_wireless_access_point"
+    }
+  ]
+}

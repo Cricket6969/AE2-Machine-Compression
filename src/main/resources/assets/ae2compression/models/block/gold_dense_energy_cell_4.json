@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/dense_energy_cell_4",
+  "textures": {
+    "all": "ae2compression:block/gold_dense_energy_cell_4",
+    "particle": "ae2compression:block/gold_dense_energy_cell_4"
+  }
+}

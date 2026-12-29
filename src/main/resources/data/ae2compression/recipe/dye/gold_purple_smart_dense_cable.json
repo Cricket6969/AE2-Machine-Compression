@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CCC",
+    "CMC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2compression:gold_fluix_smart_dense_cable"
+    },
+    "M": {
+      "tag": "c:dyes/purple"
+    }
+  },
+  "result": {
+    "id": "ae2compression:gold_purple_smart_dense_cable",
+    "count": 8
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "gold_dense_cables"
+    }
+  ]
+}

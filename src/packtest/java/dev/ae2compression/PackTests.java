@@ -70,7 +70,7 @@ public class PackTests {
         var recipe = (ShapedRecipe) manager.byKey(key).orElseThrow().value();
         var q = new ItemStack(Items.QUARTZ);
         var p = AEBlocks.INTERFACE.stack();
-        var input = CraftingInput.of(3, 3, List.of(q,q,q,q,p,q,q,q,q));
+        var input = CraftingInput.of(3, 3, List.of(q,q,q,p,new ItemStack(Items.COPPER_BLOCK),p.copy(),q,q,q));
         h.assertTrue(recipe.matches(input, h.getLevel()), "KubeJS did not change Interface material");
         p.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("saved"));
         h.assertFalse(recipe.matches(input, h.getLevel()), "Strict Interface check lost");
@@ -87,6 +87,54 @@ public class PackTests {
         h.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void expandedFamilies(GameTestHelper h) {
+        var tier = Tier.COPPER;
+        var pos = new BlockPos(4, 2, 4);
+        var manager = h.getLevel().getRecipeManager();
+        var q = new ItemStack(Items.QUARTZ);
+        for (var family : Machine.values()) {
+            var id = ResourceLocation.fromNamespaceAndPath(Compression.ID, family.id(tier));
+            var recipe = (ShapedRecipe) manager.byKey(id).orElseThrow().value();
+            var prior = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                    ResourceLocation.parse("ae2:" + family.suffix)));
+            h.assertTrue(recipe.matches(CraftingInput.of(3, 3, List.of(q,q,q,prior,new ItemStack(Items.COPPER_BLOCK),prior.copy(),q,q,q)), h.getLevel()),
+                    "KubeJS did not modify " + family);
+            var iron = ResourceLocation.fromNamespaceAndPath(Compression.ID, family.id(Tier.IRON));
+            h.assertTrue(manager.byKey(iron).isEmpty() == (family == Machine.DRIVE || family == Machine.ASSEMBLER),
+                    "Machine recipe condition " + family);
+        }
+        h.setBlock(pos, tier.drive());
+        DriveEntity drive = h.getBlockEntity(pos);
+        h.assertTrue(drive.getInternalInventory().size() == 3 && !Machine.DRIVE.enabled(Tier.IRON), "Small drive");
+        h.setBlock(pos, tier.assembler());
+        AssemblerEntity assembler = h.getBlockEntity(pos);
+        h.assertTrue(assembler.getUpgrades().size() == 0 && Machine.ASSEMBLER.speed(tier) == 200, "No upgrades");
+        h.setBlock(pos, tier.port());
+        PortEntity port = h.getBlockEntity(pos);
+        h.assertTrue(port.getUpgrades().size() == 32 && port.transferBase(256) == 1280, "Port limits");
+        h.setBlock(pos, tier.charger());
+        ChargerEntity charger = h.getBlockEntity(pos);
+        h.assertTrue(charger.getInternalInventory().getSlotLimit(0) == 9
+                && charger.getInternalMaxPower() == 18000 && Machine.CHARGER.speed(tier) == 4, "Charger costs");
+        h.setBlock(pos, tier.growth());
+        h.assertTrue(Machine.GROWTH.speed(tier) == 12 && Machine.GROWTH.energy(tier) == 15, "Growth balance");
+        h.setBlock(pos, tier.wireless());
+        appeng.blockentity.networking.WirelessAccessPointBlockEntity ap = h.getBlockEntity(pos);
+        var boosters = (WirelessBoosters) ap.getInternalInventory();
+        h.assertTrue(boosters.activeSlots() == 1 && ap.getRange() == 96 && boosters.drain() == 4, "Wireless balance");
+        h.assertTrue(tier.processor().type.getAcceleratorThreads() == 16
+                && Tier.IRON.processor().type.getAcceleratorThreads() == 7, "Co-processor thread bounds");
+        h.setBlock(pos, tier.cell());
+        appeng.blockentity.networking.EnergyCellBlockEntity cell = h.getBlockEntity(pos);
+        h.assertTrue(cell.getAEMaxPower() == 1234567 && tier.cell().getChargeRate() == 789, "Cell balance");
+        h.setBlock(pos, tier.chamber());
+        ChamberEntity chamber = h.getBlockEntity(pos);
+        h.assertTrue(chamber.getMaxEnergyRate() == 120 && chamber.getEnergyPerFuelTick() == 8.75, "Chamber balance");
+        h.assertTrue(Machine.RESONANCE.speed(tier) == 11, "Resonance balance");
+        h.succeed();
+    }
+
     private static CombinedInscriberEntity place(GameTestHelper h, Tier tier) {
         var pos = new BlockPos(4, 2, 4);
         h.setBlock(pos, tier.block());
@@ -94,6 +142,50 @@ public class PackTests {
         be.setItem(0, AEItems.LOGIC_PROCESSOR_PRESS.stack());
         be.setItem(1, new ItemStack(Items.GOLD_INGOT, 64));
         return be;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void channelSettingsAndRecipes(GameTestHelper h) {
+        var world = h.getLevel();
+        var manager = world.getRecipeManager();
+        var t = Tier.COPPER;
+        var q = new ItemStack(Items.QUARTZ);
+        var c = AEBlocks.CONTROLLER.stack();
+        var copper = new ItemStack(Items.COPPER_BLOCK);
+        var controller = (ShapedRecipe) manager.byKey(ResourceLocation.parse("ae2compression:copper_controller")).orElseThrow().value();
+        h.assertTrue(controller.matches(CraftingInput.of(3,3,List.of(q,q,q,c,copper,c,q,q,q)), world), "Controller cost edit");
+        var red = appeng.api.util.AEColor.RED;
+        var old = appeng.core.definitions.AEParts.SMART_DENSE_CABLE.stack(red);
+        var wire = (ShapedRecipe) manager.byKey(ResourceLocation.parse("ae2compression:copper_red_smart_dense_cable")).orElseThrow().value();
+        var input = CraftingInput.of(3,3,List.of(old,old,old,old,new ItemStack(Items.QUARTZ_BLOCK),old,old,old,old));
+        h.assertTrue(wire.matches(input, world) && ItemStack.matches(wire.assemble(input, world.registryAccess()),
+                new ItemStack(CableRegistry.item(t, true, red), 8)), "Bulk cable cost edit");
+        for (String id : List.of("iron_controller", "iron_red_smart_dense_cable", "dye/iron_red_covered_dense_cable",
+                "clean/iron_fluix_smart_dense_cable"))
+            h.assertTrue(manager.byKey(ResourceLocation.parse("ae2compression:" + id)).isEmpty(), "Should be disabled " + id);
+
+        var p = new BlockPos(2, 3, 4);
+        h.setBlock(p, NetworkRegistry.controller(t));
+        h.setBlock(p.west(), AEBlocks.CREATIVE_ENERGY_CELL.block());
+        appeng.blockentity.networking.ControllerBlockEntity host = h.getBlockEntity(p);
+        var feed = appeng.api.parts.PartHelper.setPart(world, h.absolutePos(p.east()), null, null,
+                CableRegistry.item(t, true, red));
+        for (int x = 4; x < 8; x++) for (int z = 2; z < 6; z++) {
+            var branch = new BlockPos(x, 3, z);
+            appeng.api.parts.PartHelper.setPart(world, h.absolutePos(branch), null, null, CableRegistry.item(t, false, red));
+            h.setBlock(branch.above(), AEBlocks.DRIVE.block());
+        }
+        h.succeedWhen(() -> {
+            var node = feed.getGridNode();
+            h.assertTrue(node != null && node.hasGridBooted() && node.isPowered(), "Network booting");
+            var mode = node.getGrid().getPathingService().getChannelMode();
+            boolean infinite = mode == appeng.api.networking.pathing.ChannelMode.INFINITE;
+            int factor = mode.getCableCapacityFactor();
+            h.assertTrue(node.getMaxChannels() == (infinite ? Integer.MAX_VALUE : 77 * factor)
+                    && node.getUsedChannels() == (infinite ? 16 : 3 * factor)
+                    && host.getMainNode().getNode().getIdlePowerUsage() == 7.5,
+                    "Channel settings " + mode + " " + node.getUsedChannels() + "/" + node.getMaxChannels());
+        });
     }
 
     @GameTest(template = "empty")

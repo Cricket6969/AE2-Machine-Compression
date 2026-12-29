@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:block/vibration_chamber",
+  "textures": {
+    "north": "ae2compression:block/unobtainium_vibration_chamber",
+    "particle": "ae2compression:block/unobtainium_vibration_chamber",
+    "up": "ae2compression:block/unobtainium_vibration_chamber_top",
+    "south": "ae2compression:block/unobtainium_vibration_chamber_back",
+    "west": "ae2compression:block/unobtainium_vibration_chamber_side",
+    "east": "ae2compression:block/unobtainium_vibration_chamber_side"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:block/vibration_chamber_on",
+  "textures": {
+    "north": "ae2compression:block/vibranium_vibration_chamber_on",
+    "particle": "ae2compression:block/vibranium_vibration_chamber_on",
+    "up": "ae2compression:block/vibranium_vibration_chamber_top_on",
+    "south": "ae2compression:block/vibranium_vibration_chamber_back_on",
+    "west": "ae2compression:block/vibranium_vibration_chamber_side",
+    "east": "ae2compression:block/vibranium_vibration_chamber_side"
+  }
+}

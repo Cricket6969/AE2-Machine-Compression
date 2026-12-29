@@ -13,6 +13,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 final class MachineConfig {
+    private static ModConfigSpec spec;
+    static boolean loaded() { return spec != null && spec.isLoaded(); }
+
     // ContainerHelper serializes the four machine slots and upgrades with unsigned byte indices.
     static final int MAX_CARDS = 256 - 4;
     private static final EnumMap<Tier, MachineConfig> SETTINGS = new EnumMap<>(Tier.class);
@@ -58,8 +61,12 @@ final class MachineConfig {
         for (Tier tier : Tier.values()) SETTINGS.put(tier, new MachineConfig(builder, tier));
         ProviderConfig.define(builder);
         InterfaceConfig.define(builder);
+        Machine.define(builder);
+        NetworkRegistry.define(builder);
+        CableSettings.define(builder);
         InterfaceLayout.register(container);
-        container.registerConfig(ModConfig.Type.COMMON, builder.build());
+        spec = builder.build();
+        container.registerConfig(ModConfig.Type.COMMON, spec);
         var conditions = DeferredRegister.create(NeoForgeRegistries.CONDITION_SERIALIZERS, Compression.ID);
         conditions.register("crafting_enabled", () -> CraftingEnabled.CODEC);
         conditions.register(bus);
@@ -72,6 +79,9 @@ final class MachineConfig {
         @Override public MapCodec<CraftingEnabled> codec() { return CODEC; }
         @Override public boolean test(IContext context) {
             for (Tier t : Tier.enabled()) {
+                if (tier.equals(NetworkRegistry.controllerId(t))) return NetworkRegistry.controllerCraftable(t);
+                if (tier.equals(CableSettings.id(t))) return CableSettings.craftable(t);
+                for (var machine : Machine.values()) if (tier.equals(machine.id(t))) return machine.craftable(t);
                 if (tier.equals(t.id())) return t.active() && of(t).recipe.get();
                 if (tier.equals(t.interfaceId())) {
                     var iface = InterfaceConfig.of(t);

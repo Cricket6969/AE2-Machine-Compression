@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/controller/controller_block_online",
+  "textures": {
+    "particle": "ae2compression:block/netherite_controller",
+    "block": "ae2compression:block/netherite_controller_powered"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CCC",
+    "CMC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "ae2compression:netherite_blue_covered_dense_cable"
+    },
+    "M": {
+      "item": "allthemodium:allthemodium_block"
+    }
+  },
+  "result": {
+    "id": "ae2compression:allthemodium_blue_covered_dense_cable",
+    "count": 8
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "allthemodium_dense_cables"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/crafting/accelerator",
+  "textures": {
+    "all": "ae2compression:block/copper_crafting_accelerator",
+    "particle": "ae2compression:block/copper_crafting_accelerator"
+  }
+}

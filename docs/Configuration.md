@@ -2,6 +2,110 @@
 
 [Home](../README.md) / [Inscribers](Inscribers.md) / [Configuration](Configuration.md) / [KubeJS](KubeJS.md)
 
+## Additional machines
+
+Each machine has a section named after its item ID without the namespace in `config/ae2compression-common.toml`. Restart after editing and distribute matching settings to clients and servers. Each section has `enabled` and `craftingRecipe` switches, both true by default. Disabling a tier can interrupt the crafting chain. Supply replacement recipes when needed.
+
+```toml
+[copper_drive]
+enabled = true
+craftingRecipe = true
+cellSlots = 20
+
+[copper_molecular_assembler]
+enabled = true
+craftingRecipe = true
+speedPercent = 105
+upgradeSlots = 6
+energyPercent = 100
+```
+
+### Network infrastructure
+
+[Controller and cable progression](Networks.md) lists the defaults. The controller and both dense cable types have separate settings per tier. Smart and Covered cables of all colors share the same values within each tier.
+
+```toml
+[unobtainium_controller]
+enabled = true
+craftingRecipe = true
+channelsPerFace = 68
+idleAE = 3.0
+
+[unobtainium_dense_cables]
+enabled = true
+craftingRecipe = true
+channels = 68
+```
+
+- `channelsPerFace` and `channels` accept integers from 1 through 4096. AE2 applies its network channel mode multiplier afterward. Infinite mode removes the limit.
+- `idleAE` sets the drain of each controller block in AE/t, from 0 through 1,000,000. Default 3.0.
+- `enabled = false` hides the tier from its tab and disables placement and built-in recipes. Existing disabled controllers and cables revert to a standard 32-channel base rating. Disabled controllers use 3 AE/t.
+- `craftingRecipe = false` disables the supplied crafting recipes for that section, including cable dyeing and washing. The blocks and items stay registered.
+- Physical cable width follows the material tier. Capacity adjustments leave its appearance unchanged. If you lower a limit, some downstream devices may go offline.
+
+### Default values
+
+The IO Port, Charger and Growth Accelerator share the multiplier column. IO Ports and Assemblers share the upgrade count. Each can be configured independently.
+
+| Tier | Drive cells | Assembler speed | Upgrades | Multiplier | Charger batch | Extra range | Booster slots |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Copper | 20 | 105% | 6 | 2× | 2 | +16 | 2 |
+| Iron | 30 | 110% | 7 | 3× | 4 | +32 | 3 |
+| Gold | 40 | 115% | 8 | 4× | 8 | +48 | 4 |
+| Diamond | 50 | 120% | 9 | 5× | 16 | +64 | 5 |
+| Emerald | 60 | 125% | 10 | 6× | 24 | +80 | 6 |
+| Netherite | 70 | 130% | 11 | 7× | 32 | +96 | 7 |
+| Allthemodium | 80 | 135% | 12 | 8× | 40 | +112 | 8 |
+| Vibranium | 90 | 140% | 13 | 9× | 48 | +128 | 9 |
+| Unobtainium | 100 | 145% | 14 | 10× | 64 | +144 | 10 |
+
+### Limits and behavior
+
+- **ME Drive** — `cellSlots` accepts 1–100. AE2 handles cell types, idle draw and priority. Reducing capacity moves displaced cells into free slots. Remaining cells return to the player when the menu opens or drop when the block breaks.
+- **Molecular Assembler** — `speedPercent` accepts 1–1000. The first five Acceleration Cards follow AE2's 10, 13, 17, 20, 25 and 50 progress per tick for zero through five cards. Each further card adds two before applying the percentage. A recipe takes 100 progress. Paid surplus carries into subsequent work during operation, up to one completed craft per tick. Output congestion and pattern delivery can reduce throughput. `energyPercent` accepts 1–10000 and defaults to 100% of the AE2 energy cost per unit of progress.
+- **ME IO Port** — `transferMultiplier` accepts 1–256. The base budget is 256 operations per transfer call times this multiplier. The first three Acceleration Cards double the budget successively. Every subsequent card adds four times the scaled base. AE2 controls transfer units, energy costs and scheduling.
+- **Both upgrade panels** — `upgradeSlots` accepts 0–32. A Redstone Card takes one IO Port slot. If you reduce the slot count, excess saved cards remain recoverable by restoring capacity or breaking the block.
+- **Growth Accelerator** — `speedMultiplier` accepts 1–64. Each attempt applies a random tick to each eligible neighboring block at AE2's interval. `baseAE` accepts 1–100000 and defaults to 8 AE/t before multiplying by speed. With limited local energy, the machine runs only as many attempts as it can afford.
+- **Charger** — `speedMultiplier` and `batchSize` each accept 1–64. Recipe attempts retain AE2's 20% success chance. Each successful operation converts the entire batch for `recipeAE` per input (1–100000, default 1600 before AE2's power multiplier). Input and output must fit a single stack. Remove and reinsert oversized batches after reducing capacity. Powered items use the speed multiplier and their native charging rates.
+- **Wireless Access Point** — `boosterSlots` accepts 1–10. `bonusRange` adds 0–100000 blocks to AE2's base range. `energyPercent` accepts 1–10000 and defaults to 100. Boosters are counted across slots, then evaluated in groups of up to 64 using AE2's range and idle power curves. Base range and base power apply once. With stock AE2 settings a full group adds 512 blocks and 4096 AE/t. Reducing capacity leaves excess stacks available for removal with no range benefit.
+
+### Crafting CPUs and power
+
+These defaults assume AE2's standard generation rates and no upgrade cards. The final three tiers require Allthemodium.
+
+| Tier | Co-processor threads | Cell capacity (AE) | Item charge rate | Chamber peak (AE/t) | Fuel efficiency | Resonance (AE/t) |
+|---|---:|---:|---:|---:|---:|---:|
+| Copper | 2 | 3,200,000 | 3,200 | 80 | 110% | 40 |
+| Iron | 3 | 6,400,000 | 6,400 | 160 | 120% | 80 |
+| Gold | 4 | 12,800,000 | 12,800 | 320 | 130% | 160 |
+| Diamond | 5 | 25,600,000 | 25,600 | 640 | 140% | 320 |
+| Emerald | 6 | 51,200,000 | 51,200 | 1,280 | 150% | 640 |
+| Netherite | 8 | 102,400,000 | 102,400 | 2,560 | 160% | 1,280 |
+| Allthemodium | 10 | 204,800,000 | 204,800 | 5,120 | 180% | 2,560 |
+| Vibranium | 12 | 409,600,000 | 409,600 | 10,240 | 200% | 5,120 |
+| Unobtainium | 16 | 819,200,000 | 819,200 | 20,480 | 250% | 10,240 |
+
+- **Crafting Co-Processing Unit** — `threads` accepts 1–16 per block, the range AE2 allows for additional parallel operations. Contributions add together inside one CPU. Storage and job scheduling follow AE2.
+- **Energy Cell** — `capacityAE` and `chargeRate` accept 1–2,000,000,000 each. The rate applies to charging the item. Placed cells use AE2's grid transfer rules. Discharge cells before lowering capacity to avoid losing stored energy. Disabling placement leaves existing cells available to discharge.
+- **Vibration Chamber** — `outputMultiplier` accepts 1–4096 and scales AE2's base peak of 40 AE/t. `efficiencyPercent` accepts 1–10000 and scales the base 5 AE per fuel tick. At 110%, coal provides 1,600 × 5 × 1.10 = 8,800 AE. Each Acceleration Card adds 50% of the tier's peak and each Energy Card adds 50% of its fuel yield. The chamber ramps up with demand and only spends fuel for accepted power. One tick can consume several items from the fuel slot.
+- **Crystal Resonance Generator** — `outputMultiplier` accepts 1–4096 and scales AE2's passive rate of 20 AE/t. The strongest generator wins even when different tiers share a network. The default multiplier for both generator families starts at 2 for Copper and doubles through 512 for Unobtainium.
+
+```toml
+[unobtainium_crafting_accelerator]
+threads = 16
+
+[copper_dense_energy_cell]
+capacityAE = 3200000
+chargeRate = 3200
+
+[copper_vibration_chamber]
+outputMultiplier = 2
+efficiencyPercent = 110
+
+[copper_crystal_resonance_generator]
+outputMultiplier = 2
+```
+
 ## ME Interfaces
 
 Each full-block Interface has a section in `config/ae2compression-common.toml`. Restart after changing these values.

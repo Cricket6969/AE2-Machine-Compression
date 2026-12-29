@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:block/drive/drive_base",
+  "textures": {
+    "front": "ae2compression:block/vibranium_drive",
+    "particle": "ae2compression:block/vibranium_drive",
+    "side": "ae2compression:block/vibranium_drive_side",
+    "top": "ae2compression:block/vibranium_drive_top"
+  }
+}

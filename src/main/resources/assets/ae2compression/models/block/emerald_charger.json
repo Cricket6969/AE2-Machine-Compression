@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/charger",
+  "textures": {
+    "base": "ae2compression:block/emerald_charger",
+    "particle": "ae2compression:block/emerald_charger"
+  }
+}

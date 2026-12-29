@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ae2compression:block/diamond_molecular_assembler"
+    }
+  }
+}

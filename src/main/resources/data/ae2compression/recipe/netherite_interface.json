@@ -3,12 +3,15 @@
   "category": "redstone",
   "pattern": [
     "MMM",
-    "MPM",
+    "PBP",
     "MMM"
   ],
   "key": {
     "M": {
       "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "minecraft:netherite_block"
     },
     "P": {
       "type": "neoforge:components",

@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "ae2compression:copper_white_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_light_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_black_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_lime_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_yellow_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_orange_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_brown_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_red_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_pink_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_magenta_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_purple_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_light_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_cyan_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:copper_green_covered_dense_cable"
+      }
+    ],
+    {
+      "tag": "ae2:can_remove_color"
+    }
+  ],
+  "result": {
+    "id": "ae2compression:copper_fluix_covered_dense_cable",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "copper_dense_cables"
+    }
+  ]
+}

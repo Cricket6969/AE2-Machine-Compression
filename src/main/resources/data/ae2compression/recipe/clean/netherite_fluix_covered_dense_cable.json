@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "ae2compression:netherite_white_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_light_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_black_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_lime_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_yellow_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_orange_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_brown_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_red_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_pink_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_magenta_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_purple_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_light_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_cyan_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:netherite_green_covered_dense_cable"
+      }
+    ],
+    {
+      "tag": "ae2:can_remove_color"
+    }
+  ],
+  "result": {
+    "id": "ae2compression:netherite_fluix_covered_dense_cable",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "netherite_dense_cables"
+    }
+  ]
+}

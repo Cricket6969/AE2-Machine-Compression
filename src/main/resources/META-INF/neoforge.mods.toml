@@ -8,7 +8,7 @@ version="${version}"
 displayName="AE2 Machine Compression"
 logoFile="assets/ae2compression/tier_stack.png"
 logoBlur=false
-description="Tiered Inscribers, Pattern Providers and ME Interfaces for Applied Energistics 2 with optional Allthemodium tiers."
+description="Tiered machines, ME Controllers and dense cables for Applied Energistics 2 with configurable capacities and optional Allthemodium tiers."
 
 [[mixins]]
 config="ae2compression.mixins.json"

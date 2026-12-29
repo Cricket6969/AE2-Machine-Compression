@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "ae2compression:vibranium_white_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_light_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_gray_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_black_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_lime_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_yellow_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_orange_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_brown_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_red_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_pink_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_magenta_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_purple_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_light_blue_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_cyan_covered_dense_cable"
+      },
+      {
+        "item": "ae2compression:vibranium_green_covered_dense_cable"
+      }
+    ],
+    {
+      "tag": "ae2:can_remove_color"
+    }
+  ],
+  "result": {
+    "id": "ae2compression:vibranium_fluix_covered_dense_cable",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "allthemodium"
+    },
+    {
+      "type": "ae2compression:crafting_enabled",
+      "tier": "vibranium_dense_cables"
+    }
+  ]
+}

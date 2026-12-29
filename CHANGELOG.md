@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.6.0-beta.2
+
+- Added ME Controllers with 36–68 channels per face, mixed-tier multiblocks and per-tier idle power settings.
+- Added Dense Smart and Dense Covered cables in 17 colors per tier, with connected material trim, graduated widths up to 15 × 15, transitions between tiers and facade clearance.
+- Added a cable Creative tab and eight-for-eight upgrades. Dyeing, cleaning and in-world recoloring preserve the cable tier.
+- Extended standard ME P2P tunnels to carry upgraded channels based on the attached controller and cables. Memory Cards work as usual.
+
+### Other additions since 1.5.0-beta.1
+
+- Updated ME Interfaces to require two previous-tier machines, one matching storage block and six ingots or gems. The ten new families use this same progression.
+- Added ME Drives, Molecular Assemblers, ME IO Ports, Growth Accelerators, Chargers and Wireless Access Points. Each has six base tiers and three optional Allthemodium tiers.
+- Added Crafting Co-Processing Units with 2–16 additional parallel operations per block, plus Energy Cells, fuel-efficient Vibration Chambers and Crystal Resonance Generators. The strongest passive generator supplies the network.
+- Added paged storage for up to 100 cells, expanded upgrade panels, batch charging and additional Wireless Booster slots.
+- Added per-tier configuration and progressive crafting recipes for all ten new families. JEI now displays AE2 charging recipes with the original and upgraded Chargers.
+- Added in-game galleries and automated checks for crafting, storage, energy, terminal linking, recipe edits and menu layouts.
+
 ## 1.5.0-beta.1
 
 - Added full-block ME Interfaces with 12–36 requests, three more per tier. A shared client preference selects 12, 18 or 36 requests per page. Every page remains active.

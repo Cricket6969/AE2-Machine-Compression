@@ -1,0 +1,224 @@
+{
+  "variants": {
+    "facing=north,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber"
+    },
+    "facing=north,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on"
+    },
+    "facing=north,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "ae2:z": 270
+    },
+    "facing=north,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "ae2:z": 270
+    },
+    "facing=north,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "ae2:z": 180
+    },
+    "facing=north,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "ae2:z": 180
+    },
+    "facing=north,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "ae2:z": 90
+    },
+    "facing=north,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "ae2:z": 90
+    },
+    "facing=east,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 90
+    },
+    "facing=east,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 90
+    },
+    "facing=east,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 90,
+      "ae2:z": 270
+    },
+    "facing=east,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 90,
+      "ae2:z": 270
+    },
+    "facing=east,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 90,
+      "ae2:z": 180
+    },
+    "facing=east,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 90,
+      "ae2:z": 180
+    },
+    "facing=east,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 90,
+      "ae2:z": 90
+    },
+    "facing=east,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 90,
+      "ae2:z": 90
+    },
+    "facing=south,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 180
+    },
+    "facing=south,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 180
+    },
+    "facing=south,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 180,
+      "ae2:z": 90
+    },
+    "facing=south,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 180,
+      "ae2:z": 90
+    },
+    "facing=south,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 180,
+      "ae2:z": 180
+    },
+    "facing=south,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 180,
+      "ae2:z": 180
+    },
+    "facing=south,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 180,
+      "ae2:z": 270
+    },
+    "facing=south,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 180,
+      "ae2:z": 270
+    },
+    "facing=west,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 270
+    },
+    "facing=west,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 270
+    },
+    "facing=west,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 270,
+      "ae2:z": 270
+    },
+    "facing=west,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 270,
+      "ae2:z": 270
+    },
+    "facing=west,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 270,
+      "ae2:z": 180
+    },
+    "facing=west,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 270,
+      "ae2:z": 180
+    },
+    "facing=west,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "y": 270,
+      "ae2:z": 90
+    },
+    "facing=west,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "y": 270,
+      "ae2:z": 90
+    },
+    "facing=down,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 90
+    },
+    "facing=down,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 90
+    },
+    "facing=down,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 90,
+      "ae2:z": 270
+    },
+    "facing=down,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 90,
+      "ae2:z": 270
+    },
+    "facing=down,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 90,
+      "ae2:z": 180
+    },
+    "facing=down,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 90,
+      "ae2:z": 180
+    },
+    "facing=down,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 90,
+      "ae2:z": 90
+    },
+    "facing=down,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 90,
+      "ae2:z": 90
+    },
+    "facing=up,active=false,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 270,
+      "ae2:z": 180
+    },
+    "facing=up,active=true,spin=0": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 270,
+      "ae2:z": 180
+    },
+    "facing=up,active=false,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 270,
+      "ae2:z": 90
+    },
+    "facing=up,active=true,spin=1": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 270,
+      "ae2:z": 90
+    },
+    "facing=up,active=false,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 270
+    },
+    "facing=up,active=true,spin=2": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 270
+    },
+    "facing=up,active=false,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber",
+      "x": 270,
+      "ae2:z": 270
+    },
+    "facing=up,active=true,spin=3": {
+      "model": "ae2compression:block/copper_vibration_chamber_on",
+      "x": 270,
+      "ae2:z": 270
+    }
+  }
+}

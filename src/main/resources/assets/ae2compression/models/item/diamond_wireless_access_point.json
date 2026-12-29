@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/wireless_access_point",
+  "textures": {
+    "base": "ae2compression:block/diamond_wireless_access_point",
+    "particle": "ae2compression:block/diamond_wireless_access_point"
+  }
+}
