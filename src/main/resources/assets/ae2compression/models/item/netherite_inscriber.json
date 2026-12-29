@@ -1,0 +1,9 @@
+{
+  "parent": "ae2compression:block/netherite_inscriber",
+  "overrides": [
+    {
+      "predicate": { "ae2compression:tab_icon": 1 },
+      "model": "ae2compression:item/tier_stack"
+    }
+  ]
+}

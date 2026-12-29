@@ -1,0 +1,70 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '1.4.0-beta.3'
+group = 'dev.ae2compression'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+processResources {
+    inputs.property 'version', project.version
+    from('LICENSE', 'THIRD_PARTY.md')
+    from('LICENSES') { into 'LICENSES' }
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+
+// Isolate verification code and outputs from the distributable mod.
+def atm = providers.gradleProperty('atm').isPresent()
+def panels = providers.gradleProperty('panels').isPresent()
+def packTest = providers.gradleProperty('packTest').isPresent()
+def testing = gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') }
+def smoke = gradle.startParameter.taskNames.any { it.endsWith('smokeClient') || it.endsWith('checkSmoke') }
+if (testing || smoke) {
+    layout.buildDirectory = file(smoke ? 'build/smoke' : 'build/harness')
+    sourceSets.main.java.srcDir(smoke ? 'src/smoke/java' : packTest ? 'src/packtest/java' : 'src/gametest/java')
+    if (testing) sourceSets.main.resources.srcDir('src/gametest/resources')
+    tasks.named('jar') { enabled = false }
+}
+
+neoForge {
+    version = '21.1.265'
+    runs {
+        client {
+            client()
+            gameDirectory = file(smoke && panels ? 'build/panelRun' : smoke ? (atm ? 'build/atmSmokeRun' : 'build/smokeRun') : (atm ? 'run-atm' : 'run'))
+            if (smoke && panels) {
+                programArguments.addAll('--width', '1190', '--height', '670')
+            }
+        }
+        server {
+            server()
+            gameDirectory = file('run/server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file(packTest ? 'build/packTestRun' : atm ? 'build/atmGameTestRun' : 'build/gameTestRun')
+        }
+    }
+    mods {
+        ae2compression { sourceSet sourceSets.main }
+    }
+}
+ 
+tasks.register('smokeClient') { dependsOn 'runClient' }
+
+tasks.register('checkSmoke') { dependsOn 'classes' }
+
+def modFile = { name ->
+    def supplied = file("../Original_Mods/$name")
+    supplied.isFile() ? supplied : file("libs/$name")
+}
+
+dependencies {
+    if (testing && packTest) runtimeOnly files('libs/kubejs.jar', 'libs/rhino.jar', 'libs/better-advanced-tooltips.jar')
+    if (atm) runtimeOnly files(modFile('allthemodium-3.2.1_mc_1.21.1.jar'), 'libs/geckolib.jar')
+    implementation files(modFile('appliedenergistics2-19.2.20.jar'))
+    implementation files('libs/guideme.jar')
+    compileOnly files('libs/jei.jar')
+    if (providers.gradleProperty('jei').isPresent()) runtimeOnly files('libs/jei.jar', 'libs/mezz_config.jar')
+}

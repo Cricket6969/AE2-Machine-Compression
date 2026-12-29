@@ -1,0 +1,17 @@
+.gradle/
+build/
+run/
+libs/
+*.log
+.idea/
+*.iml
+PLAN.md
+.env
+.env.*
+*.key
+*.keystore
+*.jks
+
+reference/
+HANDOFF.md
+run-atm/

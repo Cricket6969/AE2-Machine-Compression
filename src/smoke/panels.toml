@@ -1,0 +1,18 @@
+[copper_inscriber]
+accelerationCards = 1
+[iron_inscriber]
+accelerationCards = 0
+[gold_inscriber]
+accelerationCards = 16
+[diamond_inscriber]
+accelerationCards = 12
+[emerald_inscriber]
+accelerationCards = 8
+[netherite_inscriber]
+accelerationCards = 4
+[allthemodium_inscriber]
+accelerationCards = 9
+[vibranium_inscriber]
+accelerationCards = 252
+[unobtainium_inscriber]
+accelerationCards = 20

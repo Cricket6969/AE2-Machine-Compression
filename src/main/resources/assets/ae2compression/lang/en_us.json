@@ -1,0 +1,14 @@
+{
+  "itemGroup.ae2compression": "AE2 Machine Compression",
+  "gui.ae2compression.jei": "Inscriber",
+  "gui.ae2compression.reusable": "Reusable",
+  "block.ae2compression.copper_inscriber": "Copper Inscriber",
+  "block.ae2compression.iron_inscriber": "Iron Inscriber",
+  "block.ae2compression.gold_inscriber": "Gold Inscriber",
+  "block.ae2compression.diamond_inscriber": "Diamond Inscriber",
+  "block.ae2compression.emerald_inscriber": "Emerald Inscriber",
+  "block.ae2compression.netherite_inscriber": "Netherite Inscriber",
+  "block.ae2compression.allthemodium_inscriber": "Allthemodium Inscriber",
+  "block.ae2compression.vibranium_inscriber": "Vibranium Inscriber",
+  "block.ae2compression.unobtainium_inscriber": "Unobtainium Inscriber"
+}

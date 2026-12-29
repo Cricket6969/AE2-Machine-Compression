@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "ae2compression:copper_inscriber",
+    "ae2compression:iron_inscriber",
+    "ae2compression:gold_inscriber",
+    "ae2compression:diamond_inscriber",
+    "ae2compression:emerald_inscriber",
+    "ae2compression:netherite_inscriber",
+    {
+      "id": "ae2compression:allthemodium_inscriber",
+      "required": false
+    },
+    {
+      "id": "ae2compression:vibranium_inscriber",
+      "required": false
+    },
+    {
+      "id": "ae2compression:unobtainium_inscriber",
+      "required": false
+    }
+  ]
+}

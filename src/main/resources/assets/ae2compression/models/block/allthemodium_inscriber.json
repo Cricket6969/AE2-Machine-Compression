@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/inscriber",
+  "textures": {
+    "base": "ae2compression:block/allthemodium_inscriber",
+    "particle": "ae2compression:block/allthemodium_inscriber"
+  }
+}

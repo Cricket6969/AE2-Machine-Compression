@@ -1,0 +1,16 @@
+{
+  "type": "ae2:inscriber",
+  "ingredients": {
+    "middle": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "count": 3,
+    "id": "minecraft:brick",
+    "components": {
+      "minecraft:custom_name": "{\"text\":\"Batch test\"}"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[copper_inscriber]
+batchSize = 3
+processingTimePercent = 50
+pressTicks = 4
+energyPercent = 150
+bufferAE = 500000
+accelerationCards = 2
+exportRetryTicks = 17
+
+[iron_inscriber]
+accelerationCards = 0
+energyPercent = 0
+
+[gold_inscriber]
+accelerationCards = 20
+craftingRecipe = false
+
+[diamond_inscriber]
+enabled = false
+
+[emerald_inscriber]
+batchSize = 9999
+pressTicks = 7
+processingTimePercent = -12
+accelerationCards = 9999
+
+[netherite_inscriber]
+accelerationCards = 12
+
+[unobtainium_inscriber]
+processingTimePercent = 10000
+energyPercent = 10000
