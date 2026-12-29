@@ -1,0 +1,44 @@
+# Building and testing
+
+`src/main/java/dev/ae2compression` contains registration, placement, AE2 grid power, inventory routing, batch state, menu, client rendering and optional JEI integration. `src/main/resources` holds the model references and platen, atlas definition, English strings, blockstates, recipes, loot and tags. The screen uses the installed AE2 background, controls and upgrade panel texture. Each model inherits the installed AE2 Inscriber geometry. A client sprite source shades selected frame pixels using the AE2 19.2.20 texture layout. Packs that remap those UVs may move the accents. No AE2 textures are redistributed. The mod uses no mixins. The standalone build excludes `src/gametest`, `src/packtest`, `src/smoke` and their fixtures.
+
+## Build a standalone JAR
+
+Clone this repository and open PowerShell in its root on Windows. Use a Java 21 JDK with `JAVA_HOME` set. The script can also use an Eclipse Adoptium 21 JDK cached by Gradle. The included Gradle 9.1.0 wrapper uses ModDevGradle 2.0.148. The first run requires internet access.
+
+```powershell
+.\dev.ps1 build
+```
+
+Find the standalone addon in `build/libs/`. The script downloads AE2, GuideME, JEI and Mezz Config to ignored `libs/` and checks their SHA-256 hashes. The same addon JAR works with or without Allthemodium.
+
+## Run development profiles
+
+For `-Patm` only, download [Allthemodium 3.2.1](https://www.curseforge.com/minecraft/mc-mods/allthemodium/files) to `libs/allthemodium-3.2.1_mc_1.21.1.jar`. The script fetches GeckoLib. If you already keep the exact AE2 or Allthemodium JARs in `../Original_Mods/`, those copies take precedence. The pack profile also fetches KubeJS, Rhino and Better Advanced Tooltips. Keep dependency JARs out of commits.
+
+```powershell
+.\dev.ps1 runGameTestServer
+.\dev.ps1 smokeClient
+.\dev.ps1 smokeClient -Pjei
+.\dev.ps1 runGameTestServer -Patm
+.\dev.ps1 runGameTestServer -Patm -PpackTest
+.\dev.ps1 smokeClient -Pjei -Patm
+.\dev.ps1 smokeClient -Pjei -Patm -Ppanels
+.\dev.ps1 runClient -Pjei -Patm
+```
+
+Run these commands separately. Only launch a client when Minecraft is closed. Omit `-Patm` to use the six-tier profile. Omit `-Pjei` from `runClient` to play without JEI. The GameTest server uses `build/gameTestRun`. The smoke client creates a disposable flat world in `build/smokeRun`, verifies models, menu and live press synchronization and exits. `build/inscriber.png` is a sample menu populated by the harness. `build/machines.png` shows all six machines in the disposable test world.
+
+The optional profile uses `build/atmGameTestRun` and `build/atmSmokeRun`. See `build/machines-atm.png` for all nine machines and `build/unobtainium_inscriber.png` for the seven-card menu.
+
+The panel profile stages the in-game gallery in a disposable world in `build/panelRun`. It writes `lineup.png`, `metals.png`, `alloys.png` and `panel-*.png` under `build/`. Interactive clients use `run/` or `run-atm/`. Keep play saves separate from test output.
+
+## Verification and limitations
+
+The Allthemodium test client logs missing models for two optional Lootr blocks (suspicious clay and suspicious soul sand). The addon machine models load in this profile.
+
+* All three pack tests passed with KubeJS NeoForge 2101.7.2-build.381, Rhino 2101.2.8-build.91 and Better Advanced Tooltips 2101.1.0-build.5. The isolated `build/packTestRun` profile loads fixtures from `src/packtest`, tests invalid values and balance changes, modifies a strict recipe, removes a recipe, replaces a recipe under its original ID and adds alternatives for all nine machines. Its example costs are test inputs only.
+* All 16 headless GameTests passed in each profile without JEI. They cover native card insertion with both hands, incompatible cards, excess cards, active locks, toolbar input limits, progression, upgrades, loot, native timing and energy parity, partial batches and power, reversed PRESS inputs, output limits, component-sensitive datapack results, the name press, interruption, save/load, pre- and post-commit breaks, 24 orientations, sided export and two real ME crafting requests.
+* The base client without JEI and the Allthemodium client with JEI verified the Creative tab title, icon and ordered entries as well as live menu and press synchronization. The JEI run verified nine visible crafting recipes, nine catalysts and 15 Inscriber recipes through the JEI runtime. The smoke harness checks all 24 orientations and a real unload/reload of a distant chunk before and after the output was removed.
+* A remote multiplayer session and a live datapack replacement mid-cycle were not run. To verify multiplayer, install the same builds on a dedicated test server and two clients, open the same machine on both clients, run 37 gold with a Logic Press, and check matching batch, progress, output and export toggles. To check a recipe replacement, add a temporary Inscriber recipe in a test world, supply only one processing step, then change its result and use `/reload`. Verify that the inputs remain, the obsolete result never appears and restoring power starts the new recipe from zero.
+* The title-screen sample screenshot is independent of the in-world checks. The production launcher was checked with Gradle's dry run. No files are installed into existing player modpacks.
