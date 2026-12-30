@@ -6,7 +6,10 @@ import appeng.core.definitions.AEBlocks;
 import appeng.api.upgrades.Upgrades;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.neoforged.neoforge.gametest.*;
@@ -14,6 +17,36 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(Compression.ID)
 @PrefixGameTestTemplate(false)
 public class PackTests {
+    @GameTest(template = "empty")
+    public static void configuredTooltips(GameTestHelper h) {
+        var t = Tier.COPPER;
+        checkStat(h, t.block(), "3");
+        checkStat(h, t.provider(), "20");
+        checkStat(h, t.iface(), "17");
+        checkStat(h, t.drive(), "3");
+        checkStat(h, t.charger(), "9");
+        checkStat(h, t.growth(), "12");
+        checkStat(h, t.processor(), "16");
+        checkStat(h, t.chamber(), "120");
+        double rate = appeng.core.AEConfig.instance().getCrystalResonanceGeneratorRate() * 11;
+        checkStat(h, t.resonance(), java.math.BigDecimal.valueOf(rate).stripTrailingZeros().toPlainString());
+        var mode = appeng.core.AEConfig.instance().getChannelMode();
+        boolean infinite = mode == appeng.api.networking.pathing.ChannelMode.INFINITE;
+        var unlimited = Component.translatable("tooltip.ae2compression.unlimited").getString();
+        checkStat(h, NetworkRegistry.controller(t), infinite ? unlimited : Integer.toString(3 * mode.getCableCapacityFactor()));
+        checkStat(h, CableRegistry.item(t, true, appeng.api.util.AEColor.RED),
+                infinite ? unlimited : Integer.toString(77 * mode.getCableCapacityFactor()));
+        h.succeed();
+    }
+
+    private static void checkStat(GameTestHelper h, ItemLike item, String expected) {
+        var lines = new ItemStack(item).getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.ADVANCED);
+        h.assertTrue(lines.stream().anyMatch(line -> line.getContents() instanceof TranslatableContents text
+                && text.getKey().startsWith("tooltip.ae2compression.") && text.getArgs().length == 1
+                && text.getArgs()[0] instanceof Component value && value.getString().equals(expected)),
+                "Expected " + expected + " for " + item + " in " + lines);
+    }
+
     @GameTest(template = "empty")
     public static void scriptRecipes(GameTestHelper h) {
         var manager = h.getLevel().getRecipeManager();

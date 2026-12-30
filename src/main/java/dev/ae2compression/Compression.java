@@ -106,6 +106,7 @@ public final class Compression {
             WirelessRegistry.setup();
             PowerRegistry.setup();
             NetworkRegistry.setup();
+            MachineTooltips.setup();
             for (Tier tier : Tier.enabled()) {
                 int limit = MachineConfig.of(tier).cards.get();
                 if (tier.active() && limit > 0) Upgrades.add(AEItems.SPEED_CARD, tier.block(), limit);

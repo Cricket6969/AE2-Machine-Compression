@@ -4,15 +4,15 @@
 
 Upgrade familiar Applied Energistics 2 machines to do more work in the same space. Each tier keeps the original machine's controls and adds a material accent. Pack authors can tune each tier independently.
 
-**[Download 1.6.0-beta.4](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.4/ae2compression-1.6.0-beta.4.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
+**[Download 1.6.0-beta.5](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.5/ae2compression-1.6.0-beta.5.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
 
-**New in 1.6.0-beta.4** — Growth Accelerators now spread up to 32 attempts across each interval by default. Shift + right-click with an AE2 quartz wrench to pick up an upgraded Inscriber and its contents. [Update existing growth settings](docs/Configuration.md#growth-accelerators) · [See the in-game gallery](docs/Networks.md)
+**New in 1.6.0-beta.5** — Hover over a machine or dense cable to compare tiers before crafting. See the channel limit per controller face, the number of patterns a provider holds, or how much power a generator can supply. [See the illustrated changelog](CHANGELOG.md#160-beta5) · [Browse the cable gallery](docs/Networks.md)
 
 ## Installation
 
 1. Set up **Minecraft Java 1.21.1** with **Java 21** and [NeoForge](https://neoforged.net/) 21.1.265 or newer in the 21.1 series. The tested loader is 21.1.265.
 2. Install [Applied Energistics 2 **19.2.20**](https://modrinth.com/mod/ae2/version/7Ac6mXbf) and its required [GuideME dependency](https://modrinth.com/mod/guideme/version/QeYKsstN) (tested with 21.1.22). The addon requires this exact AE2 version for its recipe matching.
-3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.4) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
+3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.5) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
 
 | Optional integration | Tested versions | What it adds |
 |---|---|---|
@@ -25,6 +25,8 @@ Upgrade familiar Applied Energistics 2 machines to do more work in the same spac
 ![Copper Inscriber, Diamond Pattern Provider and Unobtainium ME Interface](docs/images/machine-families.png)
 
 Choose from six tiers per machine, or nine with Allthemodium. Each family upgrades a different part of your ME network.
+
+Hover over a tiered item to compare its configured rating, such as batch size, slots, growth attempts or power output. Controllers show channels per face and dense cables show total capacity. These values use the local configuration, so keep the addon and AE2 common settings in sync with your server.
 
 | Machine | What increases | Base mod tiers | With Allthemodium |
 |---|---|---:|---:|

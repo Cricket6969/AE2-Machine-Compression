@@ -3,9 +3,6 @@ package dev.ae2compression;
 import java.io.File;
 import java.io.IOException;
 
-import java.util.ArrayList;
-
-
 import appeng.core.definitions.AEItems;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -14,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
@@ -99,9 +95,10 @@ public final class Smoke {
             }
         }
         var stack = new ItemStack(tier.block());
-        var lines = new ArrayList<Component>();
-        stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, TooltipFlag.NORMAL);
-        if (!lines.isEmpty() || stack.getHoverName().getString().startsWith("block."))
+        var lines = stack.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL);
+        if (lines.size() < 2 || !lines.get(1).getString().equals("Max operations per batch · " + MachineConfig.of(tier).batch.getAsInt())
+                || lines.stream().anyMatch(line -> line.getString().contains("Acceleration Cards"))
+                || stack.getHoverName().getString().startsWith("block."))
             throw new AssertionError("Unexpected tooltip for " + id + " " + lines);
     }
 

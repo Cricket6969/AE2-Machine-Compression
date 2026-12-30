@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.0-beta.5
+
+![Release illustration of a workshop robot inspecting an Unobtainium Inscriber and its 64-operation batch tooltip.](docs/images/machine-tooltips.png)
+
+### Machine and cable tooltips
+
+* Hover over a tiered machine to compare Inscriber and Charger batch sizes, Growth Accelerator attempts, co-processing threads, Pattern Provider storage, Interface requests or Drive cell slots.
+* Crystal Resonance Generators show their active output in AE/t. Vibration Chambers show peak AE/t before upgrades.
+* Controllers show channels per face. Smart and covered dense cables show capacity in every color, including fluix. Both follow the configured AE2 channel mode.
+* Ratings use the local common settings. Keep the client and server configurations in sync for accurate tooltips. This update leaves machine balance, recipes and saved data unchanged.
+
 ## 1.6.0-beta.4
 
 ![A little workshop robot holds a quartz wrench beside a crystal farm and an Inscriber.](docs/images/growth-and-wrenches.png)
