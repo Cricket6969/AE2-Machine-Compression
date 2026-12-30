@@ -4,19 +4,27 @@
 
 ## Upgrades and handling
 
-| Machine | Previous machine, two required | Six units | One block | Crafts per cycle |
-|---|---|---|---|---:|
-| Copper | AE2 Inscriber | Copper ingots | Copper | 2 |
-| Iron | Copper Inscriber | Iron ingots | Iron | 4 |
-| Gold | Iron Inscriber | Gold ingots | Gold | 8 |
-| Diamond | Gold Inscriber | Diamonds | Diamond | 16 |
-| Emerald | Diamond Inscriber | Emeralds | Emerald | 32 |
-| Netherite | Emerald Inscriber | Netherite ingots | Netherite | 64 |
-| Allthemodium | Netherite Inscriber | Allthemodium ingots | Allthemodium | 64 |
-| Vibranium | Allthemodium Inscriber | Vibranium ingots | Vibranium | 64 |
-| Unobtainium | Vibranium Inscriber | Unobtainium ingots | Unobtainium | 64 |
+The original AE2 Inscriber still needs no processors. Use it to make your first two Calculation Processors. Starting in 1.6.0-beta.6, every upgrade uses two finished processors and makes one Inscriber. Update any encoded crafting patterns that use the old six-material recipes.
 
-Fill the top and bottom rows with the material. Put the block between the two previous machines in the middle row. Each recipe makes one machine. One Netherite Inscriber costs 64 base Inscribers plus 480 copper, 240 iron, 120 gold, 60 diamonds, 30 emeralds and 15 netherite, counting each block as nine units.
+| Left | Center | Right |
+|---|---|---|
+| Ingot or gem | Processor | Ingot or gem |
+| Previous Inscriber | Material block | Previous Inscriber |
+| Ingot or gem | Processor | Ingot or gem |
+
+| Tier | Previous Inscriber ×2 | Corners ×4 | Block ×1 | Processor ×2 | Crafts per cycle |
+|---|---|---|---|---|---:|
+| Copper | AE2 | Copper ingots | Copper | Calculation | 2 |
+| Iron | Copper | Iron ingots | Iron | Calculation | 4 |
+| Gold | Iron | Gold ingots | Gold | Logic | 8 |
+| Diamond | Gold | Diamonds | Diamond | Logic | 16 |
+| Emerald | Diamond | Emeralds | Emerald | Engineering | 32 |
+| Netherite | Emerald | Netherite ingots | Netherite | Engineering | 64 |
+| Allthemodium | Netherite | Allthemodium ingots | Allthemodium | Engineering | 64 |
+| Vibranium | Allthemodium | Vibranium ingots | Vibranium | Engineering | 64 |
+| Unobtainium | Vibranium | Unobtainium ingots | Unobtainium | Engineering | 64 |
+
+One Netherite Inscriber takes 64 base Inscribers, 96 Calculation Processors, 24 Logic Processors and 6 Engineering Processors. The upgrade grids also consume 416 copper, 208 iron, 104 gold, 52 diamonds, 26 emeralds and 13 netherite, counting each block as nine units.
 
 Craft with plain machines. The shaped recipes use strict component matching, so custom data, including stored upgrades, inventories or custom names, can prevent matching. Breaking an addon machine with a pickaxe drops its shell, cards and current inventory separately. Stored power and unfinished progress are lost on break. If the press already produced the result, the consumed inputs are gone and only the actual remaining inventory drops.
 

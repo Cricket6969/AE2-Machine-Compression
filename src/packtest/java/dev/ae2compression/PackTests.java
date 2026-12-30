@@ -65,8 +65,9 @@ public class PackTests {
         var recipe = (ShapedRecipe) manager.byKey(ResourceLocation.parse("ae2compression:copper_inscriber")).orElseThrow().value();
         var q = new ItemStack(Items.QUARTZ);
         var p = AEBlocks.INSCRIBER.stack();
-        var input = CraftingInput.of(3, 3, List.of(q,q,q,p,new ItemStack(Items.COPPER_BLOCK),p,q,q,q));
-        h.assertTrue(recipe.matches(input, h.getLevel()), "KubeJS did not replace copper ingots");
+        var chip = AEItems.LOGIC_PROCESSOR.stack();
+        var input = CraftingInput.of(3, 3, List.of(q,chip,q,p,new ItemStack(Items.COPPER_BLOCK),p.copy(),q,chip,q));
+        h.assertTrue(recipe.matches(input, h.getLevel()), "KubeJS did not replace copper ingots and processors");
         p.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("saved"));
         h.assertFalse(recipe.matches(input, h.getLevel()), "Strict component protection lost");
         h.succeed();

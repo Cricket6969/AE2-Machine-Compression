@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "MMM",
+    "MCM",
     "PBP",
-    "MMM"
+    "MCM"
   ],
   "key": {
     "M": {
       "item": "allthemodium:unobtainium_ingot"
+    },
+    "C": {
+      "item": "ae2:engineering_processor"
     },
     "B": {
       "item": "allthemodium:unobtainium_block"

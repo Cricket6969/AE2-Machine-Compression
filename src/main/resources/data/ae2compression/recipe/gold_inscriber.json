@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "MMM",
+    "MCM",
     "PBP",
-    "MMM"
+    "MCM"
   ],
   "key": {
     "M": {
       "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "ae2:logic_processor"
     },
     "B": {
       "item": "minecraft:gold_block"

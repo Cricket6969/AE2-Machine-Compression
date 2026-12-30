@@ -113,6 +113,8 @@ Use [KubeJS recipe events](https://kubejs.com/wiki/tutorials/recipes) in `kubejs
 ```js
 ServerEvents.recipes(event => {
   event.replaceInput({id: 'ae2compression:copper_inscriber'}, 'minecraft:copper_ingot', 'minecraft:quartz')
+  // From beta.6, change both processors independently of the four corner ingredients.
+  event.replaceInput({id: 'ae2compression:copper_inscriber'}, 'ae2:calculation_processor', 'ae2:logic_processor')
   event.remove({id: 'ae2compression:iron_inscriber'})
   event.shaped('ae2compression:iron_inscriber', ['III', 'IBI', 'III'], {
     I: 'minecraft:iron_ingot', B: 'minecraft:iron_block'

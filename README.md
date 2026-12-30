@@ -4,15 +4,15 @@
 
 Upgrade familiar Applied Energistics 2 machines to do more work in the same space. Each tier keeps the original machine's controls and adds a material accent. Pack authors can tune each tier independently.
 
-**[Download 1.6.0-beta.5](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.5/ae2compression-1.6.0-beta.5.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
+**[Download 1.6.0-beta.6](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.6/ae2compression-1.6.0-beta.6.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
 
-**New in 1.6.0-beta.5** — Hover over a machine or dense cable to compare tiers before crafting. See the channel limit per controller face, the number of patterns a provider holds, or how much power a generator can supply. [See the illustrated changelog](CHANGELOG.md#160-beta5) · [Browse the cable gallery](docs/Networks.md)
+**New in 1.6.0-beta.6** — Each Inscriber upgrade now requires two finished AE2 processors. If you automate these upgrades, re-encode your crafting patterns using the [new recipes](docs/Inscribers.md#upgrades-and-handling). Existing machines keep working.
 
 ## Installation
 
 1. Set up **Minecraft Java 1.21.1** with **Java 21** and [NeoForge](https://neoforged.net/) 21.1.265 or newer in the 21.1 series. The tested loader is 21.1.265.
 2. Install [Applied Energistics 2 **19.2.20**](https://modrinth.com/mod/ae2/version/7Ac6mXbf) and its required [GuideME dependency](https://modrinth.com/mod/guideme/version/QeYKsstN) (tested with 21.1.22). The addon requires this exact AE2 version for its recipe matching.
-3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.5) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
+3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.6) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
 
 | Optional integration | Tested versions | What it adds |
 |---|---|---|
@@ -46,7 +46,7 @@ Hover over a tiered item to compare its configured rating, such as batch size, s
 | [ME Controller](#me-controllers-and-cables) | Channels per exposed face | 36–56 | Up to 68 |
 | [Dense Smart and Covered cables](#me-controllers-and-cables) | Channels per cable | 36–56 | Up to 68 |
 
-All fourteen machine families use the same upgrade pattern. Start with two plain AE2 machines for Copper. Every later upgrade consumes two plain machines of the preceding tier and produces one upgraded machine. Empty both machines first.
+All fourteen machine families start with two plain AE2 machines for Copper. Every later upgrade consumes two plain machines of the preceding tier and produces one upgraded machine. Empty both machines first.
 
 | Left | Center | Right |
 |---|---|---|
@@ -54,7 +54,7 @@ All fourteen machine families use the same upgrade pattern. Start with two plain
 | Previous machine | Material block | Previous machine |
 | Ingot or gem | Ingot or gem | Ingot or gem |
 
-Use the new tier's material for the center block and all six ingots or gems. The final Unobtainium tier costs 512 original machines across the full chain. [Tier defaults and settings](docs/Configuration.md#additional-machines) · [Recipe IDs](docs/KubeJS.md#additional-machines)
+Use the new tier's material for the center block and all six ingots or gems. **Inscribers** replace the top and bottom center ingredients with two [finished AE2 processors](docs/Inscribers.md#upgrades-and-handling) starting in 1.6.0-beta.6. The final Unobtainium tier costs 512 original machines across the full chain. [Tier defaults and settings](docs/Configuration.md#additional-machines) · [Recipe IDs](docs/KubeJS.md#additional-machines)
 
 ### ME Controllers and cables
 
@@ -171,7 +171,9 @@ Place two plain full-block AE2 Pattern Providers on either side of a copper bloc
 | ![Copper, Iron and Gold frame details](docs/images/metals.png) | ![Unobtainium, Vibranium and Allthemodium frame details](docs/images/alloys.png) |
 | Each tier doubles the number of crafts per batch. | Each tier adds a card slot. Extra cards speed up both processing and the press stroke. |
 
-To get started, put a copper block between two plain AE2 Inscribers in the middle row of a crafting grid. Fill both remaining rows with copper ingots. Connect AE power on a non-front face or supply FE. Insert a Logic Press and gold ingots to print your first pair of circuits. **Shift + right-click** with Acceleration Cards to install them. Right-click with an AE2 quartz wrench to rotate the Inscriber. **Shift + right-click** with the wrench to return it, its cards and its contents to your inventory.
+Use an original AE2 Inscriber to make two Calculation Processors before crafting the Copper upgrade. Put a copper block between two plain AE2 Inscribers, place the processors above and below the block, and fill the four corners with copper ingots. Iron also uses Calculation Processors. Gold and Diamond use Logic Processors. Emerald and higher tiers use Engineering Processors.
+
+Connect AE power on a non-front face or supply FE. Insert a Logic Press and gold ingots to print your first pair of circuits. **Shift + right-click** with Acceleration Cards to install them. Right-click with an AE2 quartz wrench to rotate the Inscriber. **Shift + right-click** with the wrench to return it, its cards and its contents to your inventory.
 
 | Tier | Crafts per batch | Card slots | Ticks per cycle with all cards |
 |---|---:|---:|---:|

@@ -1,5 +1,6 @@
 ServerEvents.recipes(event => {
   event.replaceInput({id: 'ae2compression:copper_inscriber'}, 'minecraft:copper_ingot', 'minecraft:quartz')
+  event.replaceInput({id: 'ae2compression:copper_inscriber'}, 'ae2:calculation_processor', 'ae2:logic_processor')
   event.remove({id: 'ae2compression:iron_inscriber'})
   event.replaceInput({id: 'ae2compression:copper_pattern_provider'}, 'minecraft:copper_ingot', 'minecraft:quartz')
   event.replaceInput({id: 'ae2compression:copper_interface'}, 'minecraft:copper_ingot', 'minecraft:quartz')

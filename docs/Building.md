@@ -54,7 +54,7 @@ Build the candidate first. Put a previous standalone release in `build/libs` and
 ```powershell
 .\dev.ps1 build
 .\dev.ps1 runGameTestServer '-PverifyJar=build/libs/ae2compression-1.6.0-beta.2.jar' -PwriteLegacy
-.\dev.ps1 runGameTestServer '-PverifyJar=build/libs/ae2compression-1.6.0-beta.5.jar'
+.\dev.ps1 runGameTestServer '-PverifyJar=build/libs/ae2compression-1.6.0-beta.6.jar'
 ```
 
 The fixture covers Inscriber inputs and upgrades, pattern 108 and Interface request and stock slot 27. For versions with Drives it also checks a filled cell in bay 70, Drive priority and Energy Cell charge. This tests block data across versions without opening a player world. A second check changes a recipe during a power pause using a server resource reload. The two inputs must survive, progress must reset and only the four replacement items may appear.

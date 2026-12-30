@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0-beta.6
+
+![The nine upgraded Inscribers from Copper through Unobtainium.](docs/images/lineup.png)
+
+### Inscriber crafting
+
+* Each Inscriber upgrade now uses two finished processors, one above the material block and one below. Copper and Iron require Calculation Processors, Gold and Diamond require Logic Processors, and Emerald through Unobtainium require Engineering Processors.
+* The four corners still use the tier material. The two previous-tier Inscribers stay on the left and right. The original AE2 recipe and existing machines are unchanged.
+* Re-encode any Inscriber upgrade patterns that use the old recipes. [See the crafting grid](docs/Inscribers.md#upgrades-and-handling).
+
 ## 1.6.0-beta.5
 
 ![Release illustration of a workshop robot inspecting an Unobtainium Inscriber and its 64-operation batch tooltip.](docs/images/machine-tooltips.png)

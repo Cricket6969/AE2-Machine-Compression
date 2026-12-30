@@ -187,12 +187,31 @@ public class MachineTests {
                     && provider.getLogic().getReturnInv().size() == 9
                     && provider.getTerminalPatternInventory().size() == List.of(18,36,54,72,90,108,144,180,216).get(i),
                     "Provider capacity or drops " + tier);
+            var processor = switch (tier) {
+                case COPPER, IRON -> AEItems.CALCULATION_PROCESSOR;
+                case GOLD, DIAMOND -> AEItems.LOGIC_PROCESSOR;
+                case EMERALD, NETHERITE, ALLTHEMODIUM, VIBRANIUM, UNOBTAINIUM -> AEItems.ENGINEERING_PROCESSOR;
+            };
+            var recipes = level.getRecipeManager();
+            h.assertTrue(recipes.getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 3, grid), level).isEmpty(),
+                    "Old six-material Inscriber recipe still works " + tier);
+            grid.set(1, processor.stack());
+            grid.set(7, processor.stack());
             var input = CraftingInput.of(3, 3, grid);
-            var holder = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+            var holder = recipes.getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
             var crafted = holder.value().assemble(input, level.registryAccess());
             h.assertTrue(holder.id().equals(id)
                     && holder.value() instanceof ShapedRecipe && crafted.is(tier.block().asItem()) && crafted.getCount() == 1,
                     "Wrong crafting result " + tier);
+            for (int slot : List.of(1, 7)) {
+                var wrong = processor == AEItems.LOGIC_PROCESSOR ? AEItems.CALCULATION_PROCESSOR : AEItems.LOGIC_PROCESSOR;
+                for (var substitute : List.of(ItemStack.EMPTY, m, wrong.stack())) {
+                    grid.set(slot, substitute);
+                    h.assertFalse(holder.value().matches(CraftingInput.of(3, 3, grid), level),
+                            "Accepted " + substitute + " in processor slot " + slot + " for " + tier);
+                }
+                grid.set(slot, processor.stack());
+            }
             var tooltip = new ArrayList<Component>();
             crafted.getItem().appendHoverText(crafted, Item.TooltipContext.EMPTY, tooltip, TooltipFlag.NORMAL);
             h.assertTrue(tooltip.isEmpty(), "Unexpected hover text for " + tier);

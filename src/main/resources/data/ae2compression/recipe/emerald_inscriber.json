@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "MMM",
+    "MCM",
     "PBP",
-    "MMM"
+    "MCM"
   ],
   "key": {
     "M": {
       "item": "minecraft:emerald"
+    },
+    "C": {
+      "item": "ae2:engineering_processor"
     },
     "B": {
       "item": "minecraft:emerald_block"
