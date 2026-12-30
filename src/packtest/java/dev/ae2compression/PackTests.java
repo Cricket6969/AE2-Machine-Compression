@@ -118,7 +118,13 @@ public class PackTests {
         h.assertTrue(charger.getInternalInventory().getSlotLimit(0) == 9
                 && charger.getInternalMaxPower() == 18000 && Machine.CHARGER.speed(tier) == 4, "Charger costs");
         h.setBlock(pos, tier.growth());
-        h.assertTrue(Machine.GROWTH.speed(tier) == 12 && Machine.GROWTH.energy(tier) == 15, "Growth balance");
+        GrowthEntity growth = h.getBlockEntity(pos);
+        h.assertTrue(Machine.GROWTH.speed(tier) == 12 && Machine.GROWTH.energy(tier) == 15
+                && growth.getInternalMaxPower() == 43210, "Growth overrides");
+        h.setBlock(pos, Tier.IRON.growth());
+        GrowthEntity expensive = h.getBlockEntity(pos);
+        h.assertTrue(expensive.getInternalMaxPower() == 6400000.0 * appeng.core.AEConfig.instance().getGrowthAcceleratorSpeed(),
+                "Growth buffer cannot fund a full interval");
         h.setBlock(pos, tier.wireless());
         appeng.blockentity.networking.WirelessAccessPointBlockEntity ap = h.getBlockEntity(pos);
         var boosters = (WirelessBoosters) ap.getInternalInventory();
@@ -218,6 +224,21 @@ public class PackTests {
                     h.assertTrue(!slot.mayPlace(AEItems.SPEED_CARD.stack()) && slot.remove(1).getCount() == 1, "Recovery " + i);
                 }
                 h.assertTrue(smaller.menuCards() == 12, "Did not contract");
+                // Wrenching before manual recovery must also return all eight overflow cards.
+                var pos = new BlockPos(4, 2, 6);
+                h.setBlock(pos, Tier.NETHERITE.block());
+                CombinedInscriberEntity target = h.getBlockEntity(pos);
+                target.loadWithComponents(saved, registry);
+                var user = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+                user.setPos(target.getBlockPos().getCenter());
+                user.setShiftKeyDown(true);
+                var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+                user.setItemInHand(hand, AEItems.CERTUS_QUARTZ_WRENCH.stack());
+                var hit = new net.minecraft.world.phys.BlockHitResult(user.position(), net.minecraft.core.Direction.UP,
+                        target.getBlockPos(), false);
+                h.assertTrue(appeng.hooks.WrenchHook.onPlayerUseBlock(user, h.getLevel(), hand, hit).consumesAction()
+                        && user.getInventory().countItem(AEItems.SPEED_CARD.asItem()) == 20
+                        && h.getBlockState(pos).isAir(), "Wrench lost recovery cards");
             }
             if (n == 12 || n == 20 || n == 252) {
                 be.energy.receiveEnergy(Integer.MAX_VALUE, false);

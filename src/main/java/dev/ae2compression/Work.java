@@ -1,7 +1,6 @@
 package dev.ae2compression;
 
 import appeng.blockentity.misc.InscriberRecipes;
-import appeng.core.definitions.AEItems;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import net.minecraft.core.HolderLookup;
@@ -58,8 +57,7 @@ record Work(String id, ItemStack top, ItemStack middle, ItemStack bottom, ItemSt
     }
 
     private static int speed(CombinedInscriberEntity be) {
-        int cards = 0;
-        for (int i = 4; i < 4 + be.cardSlots(); i++) if (AEItems.SPEED_CARD.is(be.stack(i))) cards++;
+        int cards = be.installedCards();
         // Keep the existing work and energy table through seven cards. Additional
         // acceleration is applied to cycle timing, never to the per-craft charge.
         return SPEED[Math.min(cards, SPEED.length - 1)];

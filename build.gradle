@@ -2,7 +2,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = '1.6.0-beta.2'
+version = '1.6.0-beta.4'
 group = 'dev.ae2compression'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -19,8 +19,28 @@ def panels = providers.gradleProperty('panels').isPresent()
 def packTest = providers.gradleProperty('packTest').isPresent()
 def testing = gradle.startParameter.taskNames.any { it.endsWith('runGameTestServer') }
 def smoke = gradle.startParameter.taskNames.any { it.endsWith('smokeClient') || it.endsWith('checkSmoke') }
-if (testing || smoke) {
-    layout.buildDirectory = file(smoke ? 'build/smoke' : 'build/harness')
+def verifyJar = providers.gradleProperty('verifyJar').orNull
+def compat = providers.gradleProperty('compat').isPresent()
+def legacy = providers.gradleProperty('writeLegacy').isPresent()
+if (compat && (!testing || packTest || legacy)) throw new GradleException('Use -Pcompat with the standard or packaged server tests')
+if (verifyJar && (!testing || packTest || smoke || !file(verifyJar).isFile())) {
+    throw new GradleException('Use runGameTestServer -PverifyJar=<existing standalone addon JAR>')
+}
+if (legacy && !verifyJar) throw new GradleException('Use -PwriteLegacy with -PverifyJar')
+if (verifyJar) {
+    // NeoForge discovers the actual addon from the JAR. Only the independent test mod
+    // is loaded from the Gradle source set, without production classes or resources.
+    layout.buildDirectory = file('build/verification')
+    sourceSets.main.java.setSrcDirs(['src/verification/java'])
+    sourceSets.main.resources.setSrcDirs(['src/verification/resources'])
+    processResources {
+        from('src/gametest/resources/data/ae2compression/structure') {
+            into 'data/compressionchecks/structure'
+        }
+    }
+    tasks.named('jar') { enabled = false }
+} else if (testing || smoke) {
+    layout.buildDirectory = file(smoke ? 'build/smoke' : packTest ? 'build/packHarness' : 'build/gameHarness')
     sourceSets.main.java.srcDir(smoke ? 'src/smoke/java' : packTest ? 'src/packtest/java' : 'src/gametest/java')
     if (testing) sourceSets.main.resources.srcDir('src/gametest/resources')
     tasks.named('jar') { enabled = false }
@@ -48,11 +68,20 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = file(packTest ? 'build/packTestRun' : atm ? 'build/atmGameTestRun' : 'build/gameTestRun')
+            if (providers.gradleProperty('stress').isPresent()) systemProperty 'ae2compression.stress', 'true'
+            if (verifyJar) {
+                gameDirectory = file(legacy ? 'build/legacyRun' : compat ? 'build/compatJarRun' : 'build/verificationRun')
+                systemProperty 'compressionchecks.legacy', legacy.toString()
+                systemProperty 'compressionchecks.jar', file(verifyJar).name
+            } else gameDirectory = file(compat ? 'build/compatRun' : packTest ? 'build/packTestRun' : atm ? 'build/atmGameTestRun' : 'build/gameTestRun')
         }
     }
     mods {
-        ae2compression { sourceSet sourceSets.main }
+        if (verifyJar) {
+            compressionchecks { sourceSet sourceSets.main }
+        } else {
+            ae2compression { sourceSet sourceSets.main }
+        }
     }
 }
  
@@ -66,6 +95,12 @@ def modFile = { name ->
 }
 
 dependencies {
+    if (verifyJar) runtimeOnly files(verifyJar)
+    if (compat) {
+        def extras = fileTree('build/compat') { include '*.jar' }
+        if (extras.isEmpty()) throw new GradleException('Place optional test mods in build/compat first')
+        runtimeOnly extras
+    }
     if (testing && packTest) runtimeOnly files('libs/kubejs.jar', 'libs/rhino.jar', 'libs/better-advanced-tooltips.jar')
     if (atm) runtimeOnly files(modFile('allthemodium-3.2.1_mc_1.21.1.jar'), 'libs/geckolib.jar')
     implementation files(modFile('appliedenergistics2-19.2.20.jar'))

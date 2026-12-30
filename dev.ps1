@@ -43,6 +43,23 @@ if ($panels) {
     New-Item -ItemType Directory -Force build/panelRun/config | Out-Null
     Copy-Item src/smoke/panels.toml build/panelRun/config/ae2compression-common.toml -Force
 }
+$verifyJar = $args -like '-PverifyJar=*'
+$legacy = $args -contains '-PwriteLegacy'
+# Keep each profile's output, world and log independent of the last suite run.
+if ($args -contains 'runGameTestServer') {
+    $compat = $args -contains '-Pcompat'
+    $run = if ($verifyJar) {
+        if ($legacy) { 'legacyRun' } elseif ($compat) { 'compatJarRun' } else { 'verificationRun' }
+    } elseif ($compat) { 'compatRun' } elseif ($packTest) { 'packTestRun' }
+      elseif ($atm) { 'atmGameTestRun' } else { 'gameTestRun' }
+    if ($verifyJar) {
+        # The disposable server can retain its replacement recipe between runs.
+        $fixture = "build/$run/world/datapacks/compression-reload-test/data/compressionchecks/recipe/reload.json"
+        if (Test-Path -LiteralPath $fixture -PathType Leaf) {
+            Copy-Item -LiteralPath src/verification/resources/data/compressionchecks/recipe/reload.json -Destination $fixture -Force
+        }
+    }
+}
 $start = Get-Date
 if (!$args.Count) { $args = @('build') }
 # Different source sets need separate task histories, even during concurrent headless checks.
@@ -52,9 +69,10 @@ $profile = if ($args -contains 'runGameTestServer') { 'server-tests' }
 & .\gradlew.bat --project-cache-dir ".gradle/$profile" @args
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($args -contains 'runGameTestServer') {
-    $log = if ($packTest) { Get-Item build/packTestRun/logs/latest.log } elseif ($atm) { Get-Item build/atmGameTestRun/logs/latest.log } else { Get-Item build/gameTestRun/logs/latest.log }
-    $suite = if ($packTest) { 'packtest' } else { 'gametest' }
-    $count = (Select-String -Path "src/$suite/java/dev/ae2compression/*Tests.java" -Pattern '@GameTest\(').Count
+    $log = Get-Item "build/$run/logs/latest.log"
+    $suite = if ($verifyJar) { 'verification' } elseif ($packTest) { 'packtest' } else { 'gametest' }
+    $package = if ($verifyJar) { 'compressionchecks' } else { 'ae2compression' }
+    $count = (Select-String -Path "src/$suite/java/dev/$package/*Tests.java" -Pattern '@GameTest\(').Count
     if (!$count -or $log.LastWriteTime -lt $start -or !(Select-String -Path $log.FullName -SimpleMatch "All $count required tests passed" -Quiet)) {
         throw 'Minecraft did not report the expected number of passed tests.'
     }

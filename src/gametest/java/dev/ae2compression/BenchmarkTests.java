@@ -19,6 +19,44 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("ae2compression")
 @PrefixGameTestTemplate(false)
 public class BenchmarkTests {
+    // The test structure has room for 8 x 8 x 8 blocks. Use normal block ticks,
+    // a fixed energy budget and five fully synchronized waves of output.
+    @GameTest(template = "empty", batch = "load", timeoutTicks = 180)
+    public static void loadedInscribers(GameTestHelper h) {
+        int count = Boolean.getBoolean("ae2compression.stress") ? 500 : 8;
+        var machines = new ArrayList<CombinedInscriberEntity>();
+        var cycles = new int[count];
+        for (int i = 0; i < count; i++) {
+            var pos = new BlockPos(i % 8, 1 + i / 64, i / 8 % 8);
+            h.setBlock(pos, Tier.NETHERITE.block());
+            CombinedInscriberEntity be = h.getBlockEntity(pos);
+            for (int card = 4; card < 8; card++) be.setItem(card, AEItems.SPEED_CARD.stack());
+            be.setItem(0, AEItems.LOGIC_PROCESSOR_PRESS.stack());
+            be.setItem(1, new ItemStack(Items.GOLD_INGOT, 64));
+            be.energy.receiveEnergy((int) PowerUnit.AE.convertTo(PowerUnit.FE, CYCLES * 64 * 2500), false);
+            machines.add(be);
+        }
+        h.onEachTick(() -> {
+            int complete = 0;
+            for (int i = 0; i < count; i++) {
+                var be = machines.get(i);
+                if (!be.stack(3).isEmpty()) {
+                    h.assertTrue(ItemStack.matches(be.removeItem(3, 64), AEItems.LOGIC_PROCESSOR_PRINT.stack(64))
+                            && be.stack(1).isEmpty() && AEItems.LOGIC_PROCESSOR_PRESS.is(be.stack(0))
+                            && be.energy.storedAE() == (CYCLES - cycles[i] - 1) * 64 * 2500,
+                            "Incorrect batch or energy in machine " + i);
+                    if (++cycles[i] < CYCLES) be.setItem(1, new ItemStack(Items.GOLD_INGOT, 64));
+                }
+                if (cycles[i] == CYCLES && be.batch() == 0) complete++;
+            }
+            if (complete == count) {
+                LogUtils.getLogger().info("Verification: {} machines produced {} prints by tick {}",
+                        count, count * CYCLES * 64, h.getTick());
+                h.succeed();
+            }
+        });
+    }
+
     private static final int CYCLES = 5;
     private static final int[] STEP = {2, 3, 5, 10, 50};
 

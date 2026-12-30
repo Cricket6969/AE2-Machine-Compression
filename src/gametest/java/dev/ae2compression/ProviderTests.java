@@ -79,6 +79,12 @@ public class ProviderTests {
             menu.quickMoveStack(player, input.index);
             h.assertTrue(input.getItem().isEmpty() && ItemStack.matches(pattern, be.getTerminalPatternInventory()
                     .getStackInSlot(start)), "Shift click did not target current page " + tier);
+            if (start > 0) {
+                var viewer = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(h.getLevel());
+                menu.doAction(viewer, appeng.helpers.InventoryAction.MOVE_REGION, menu.patternSlots().getFirst().index, 0);
+                h.assertTrue(ItemStack.matches(pattern, be.getTerminalPatternInventory().getStackInSlot(start)),
+                        "A delayed move-region action emptied the wrong page");
+            }
             menu.quickMoveStack(player, menu.patternSlots().get(start).index);
             h.assertTrue(be.getTerminalPatternInventory().getStackInSlot(start).isEmpty(), "Removal " + tier);
             player.getInventory().clearContent();

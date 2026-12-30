@@ -63,13 +63,13 @@ public final class ChargerEntity extends ChargerBlockEntity {
         @Override public int getSlotLimit(int i) { return slot.getSlotLimit(i); }
         @Override public ItemStack getStackInSlot(int i) { return slot.getStackInSlot(i); }
         @Override public void setItemDirect(int i, ItemStack stack) { slot.setItemDirect(i, stack); }
-        @Override public boolean isItemValid(int i, ItemStack stack) { return enabled() && slot.isItemValid(i, stack); }
+        @Override public boolean isItemValid(int i, ItemStack stack) { return !isRemoved() && enabled() && slot.isItemValid(i, stack); }
         @Override public ItemStack extractItem(int i, int count, boolean simulate) {
-            return slot.extractItem(i, count, simulate);
+            return isRemoved() ? ItemStack.EMPTY : slot.extractItem(i, count, simulate);
         }
 
         @Override public ItemStack insertItem(int i, ItemStack stack, boolean simulate) {
-            if (!enabled()) return stack;
+            if (isRemoved() || !enabled()) return stack;
             int space = inputLimit(stack) - slot.getStackInSlot(i).getCount();
             if (space <= 0) return stack;
             if (stack.getCount() <= space) return slot.insertItem(i, stack, simulate);

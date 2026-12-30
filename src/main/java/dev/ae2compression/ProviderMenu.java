@@ -2,12 +2,14 @@ package dev.ae2compression;
 
 import java.util.List;
 
+import appeng.helpers.InventoryAction;
 import appeng.menu.SlotSemantic;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.implementations.PatternProviderMenu;
 import appeng.menu.slot.AppEngSlot;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -66,13 +68,21 @@ public final class ProviderMenu extends PatternProviderMenu {
         return all.subList(first, Math.min(first + PAGE_SIZE, all.size()));
     }
 
+    // MOVE_REGION starts from an individual slot but transfers its entire visible
+    // semantic group. Ignore a delayed action if its original page has closed.
+    @Override public void doAction(ServerPlayer player, InventoryAction action, int id, long value) {
+        if (id < 0 || id >= slots.size() || !getSlot(id).isActive()) return;
+        super.doAction(player, action, id, value);
+    }
+
     @Override public void clicked(int id, int button, ClickType type, Player player) {
-        if (id >= 0 && id < slots.size() && !getSlot(id).isActive()) return;
+        if (id >= slots.size() || id >= 0 && !getSlot(id).isActive()) return;
         super.clicked(id, button, type, player);
     }
 
     @Override public ItemStack quickMoveStack(Player player, int id) {
-        return getSlot(id).isActive() ? super.quickMoveStack(player, id) : ItemStack.EMPTY;
+        if (id < 0 || id >= slots.size() || !getSlot(id).isActive()) return ItemStack.EMPTY;
+        return super.quickMoveStack(player, id);
     }
 
     @Override protected boolean isValidQuickMoveDestination(Slot slot, ItemStack stack, boolean fromPlayer) {

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.6.0-beta.4
+
+![A little workshop robot holds a quartz wrench beside a crystal farm and an Inscriber.](docs/images/growth-and-wrenches.png)
+
+### Growth and wrench support
+
+- Fixed Shift + right-click dismantling of upgraded Inscribers through AE2's wrench handler. The machine returns its cards, remaining inputs and any finished outputs.
+- Growth Accelerators now spread attempts across the AE2 growth interval. The new defaults are 2×, 3×, 4×, 6×, 8×, 12×, 16×, 24× and 32× in tier order. Existing configuration values are preserved. See [updating an existing pack](docs/Configuration.md#growth-accelerators).
+- Added per-tier `bufferAE` for Growth Accelerators. The default automatically sizes the local buffer for 200 ticks of operation. The ME grid still pays the configured running cost directly.
+
+### Stability fixes since beta.2
+
+- Fixed an AE2 move-region action that could empty the wrong Pattern Provider page after switching pages. Paged menus also ignore out-of-range shift-clicks.
+- Stopped removed Inscribers from accepting power or advertising inputs. Removed Chargers reject automation transfers.
+- Protected Inscriber auto-export against a second extraction from a neighbor during the same transfer. Partial transfers leave the remainder available.
+- Reused AE2's cached Acceleration Card count during processing. Timing and energy costs are unchanged.
+- Added headless checks for simultaneous viewers, stale actions, 500-machine loads, live recipe replacement and upgrades from packaged releases. Separated KubeJS and standard test outputs.
+
 ## 1.6.0-beta.2
 
 - Added ME Controllers with 36–68 channels per face, mixed-tier multiblocks and per-tier idle power settings.

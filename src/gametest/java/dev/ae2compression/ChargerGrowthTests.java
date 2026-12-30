@@ -97,27 +97,46 @@ public final class ChargerGrowthTests {
             h.setBlock(P, tier.growth());
             h.setBlock(cane, Blocks.SUGAR_CANE.defaultBlockState());
             GrowthEntity be = h.getBlockEntity(P);
-            int delay = be.getTickingRequest(null).minTickRate();
-            be.tickingRequest(null, delay);
+            int speed = new int[]{2,3,4,6,8,12,16,24,32}[tier.ordinal()];
+            int interval = appeng.core.AEConfig.instance().getGrowthAcceleratorSpeed();
+            int cost = 8 * interval;
+            var tick = be.getTickingRequest(null);
+            h.assertTrue(tick.minTickRate() == 1 && tick.maxTickRate() == 1
+                    && be.getInternalMaxPower() == 1600 * speed, "Growth schedule or buffer " + tier);
+            for (int i = 0; i < interval; i++) be.tickingRequest(null, 1);
             h.assertTrue(h.getBlockState(cane).getValue(SugarCaneBlock.AGE) == 0, "Growth without power");
-            int attempts = Machine.GROWTH.speed(tier);
-            be.injectExternalPower(PowerUnit.AE, 8.0 * attempts * delay, Actionable.MODULATE);
-            be.tickingRequest(null, delay);
-            h.assertTrue(h.getBlockState(cane).getValue(SugarCaneBlock.AGE) == attempts
-                    && be.getInternalCurrentPower() == 0, "Growth attempts or power " + tier);
+            be.injectExternalPower(PowerUnit.AE, 2.0 * speed * cost, Actionable.MODULATE);
+            int total = 0;
+            for (int i = 1; i <= 2 * interval; i++) {
+                // Reset the probe before it reaches age 15 and grows into a second block.
+                h.setBlock(cane, Blocks.SUGAR_CANE.defaultBlockState());
+                be.tickingRequest(null, 1);
+                int count = h.getBlockState(cane).getValue(SugarCaneBlock.AGE);
+                total += count;
+                h.assertTrue(count >= speed / interval && count <= Math.ceilDiv(speed, interval)
+                        && Math.abs(total * interval - i * speed) < interval, "Uneven growth " + tier + " tick " + i);
+                h.assertTrue(be.getInternalCurrentPower() == (2 * speed - total) * cost, "Growth energy " + tier);
+            }
+            h.assertTrue(total == 2 * speed && be.getInternalCurrentPower() == 0, "Growth total " + tier);
+            h.setBlock(cane, Blocks.SUGAR_CANE.defaultBlockState());
+            be.injectExternalPower(PowerUnit.AE, 2 * cost - 1, Actionable.MODULATE);
+            for (int i = 0; i < interval; i++) be.tickingRequest(null, 1);
+            h.assertTrue(h.getBlockState(cane).getValue(SugarCaneBlock.AGE) == 1
+                    && be.getInternalCurrentPower() == cost - 1, "Partial power " + tier);
         }
         h.succeed();
     }
 
     @GameTest(template = "empty")
     public static void growthGridService(GameTestHelper h) {
-        h.setBlock(P, Tier.GOLD.growth());
+        var tier = Tier.enabled().getLast();
+        h.setBlock(P, tier.growth());
         GrowthEntity be = h.getBlockEntity(P);
         h.setBlock(P.relative(be.getFront()), AEBlocks.CREATIVE_ENERGY_CELL.block());
         h.succeedWhen(() -> {
             var node = be.getMainNode().getNode();
             h.assertTrue(node != null && be.getMainNode().isPowered(), "Growth node offline");
-            h.assertTrue(node.getService(IGridTickable.class) == be && node.getIdlePowerUsage() == 32,
+            h.assertTrue(node.getService(IGridTickable.class) == be && node.getIdlePowerUsage() == 8 * Machine.GROWTH.speed(tier),
                     "Grid did not use tier growth service and cost");
         });
     }

@@ -4,15 +4,15 @@
 
 Upgrade familiar Applied Energistics 2 machines to do more work in the same space. Each tier keeps the original machine's controls and adds a material accent. Pack authors can tune each tier independently.
 
-**[Download 1.6.0-beta.2](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.2/ae2compression-1.6.0-beta.2.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
+**[Download 1.6.0-beta.4](https://github.com/Cricket6969/AE2-Machine-Compression/releases/download/v1.6.0-beta.4/ae2compression-1.6.0-beta.4.jar)** · [Changelog](CHANGELOG.md) · [Controllers and cables](docs/Networks.md) · [Inscribers](docs/Inscribers.md) · [ME Interfaces](#me-interfaces) · [Pattern Providers](#pattern-providers) · [Configuration](docs/Configuration.md) · [KubeJS](docs/KubeJS.md) · [Build and test](docs/Building.md)
 
-**New in 1.6.0-beta.2** — Eleven more machine families and [tiered dense cables](docs/Networks.md). Build a mixed-tier ME Controller with up to 68 channels per face, then connect it to your existing ME P2P tunnels. [See the in-game gallery](docs/Networks.md).
+**New in 1.6.0-beta.4** — Growth Accelerators now spread up to 32 attempts across each interval by default. Shift + right-click with an AE2 quartz wrench to pick up an upgraded Inscriber and its contents. [Update existing growth settings](docs/Configuration.md#growth-accelerators) · [See the in-game gallery](docs/Networks.md)
 
 ## Installation
 
 1. Set up **Minecraft Java 1.21.1** with **Java 21** and [NeoForge](https://neoforged.net/) 21.1.265 or newer in the 21.1 series. The tested loader is 21.1.265.
 2. Install [Applied Energistics 2 **19.2.20**](https://modrinth.com/mod/ae2/version/7Ac6mXbf) and its required [GuideME dependency](https://modrinth.com/mod/guideme/version/QeYKsstN) (tested with 21.1.22). The addon requires this exact AE2 version for its recipe matching.
-3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.2) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
+3. Remove any older AE2 Machine Compression JAR before upgrading. Put the [standalone JAR](https://github.com/Cricket6969/AE2-Machine-Compression/releases/tag/v1.6.0-beta.4) alongside those mods in `mods/` on the client and server. Restart Minecraft. Look for the stacked copper, gold and diamond icon in Creative Mode.
 
 | Optional integration | Tested versions | What it adds |
 |---|---|---|
@@ -35,7 +35,7 @@ Choose from six tiers per machine, or nine with Allthemodium. Each family upgrad
 | [ME IO Port](#storage-and-wireless) | Base transfer budget | 2–7× | Up to 10× |
 | [Wireless Access Point](#storage-and-wireless) | Added range before boosters | 16–96 blocks | Up to 144 blocks |
 | [Molecular Assembler](#crafting-and-growth) | Crafting progress per tick | 105–130% | Up to 145% |
-| [Growth Accelerator](#crafting-and-growth) | Growth attempts per interval | 2–7 | Up to 10 |
+| [Growth Accelerator](#crafting-and-growth) | Growth attempts per interval | 2–12 | Up to 32 |
 | [Charger](#crafting-and-growth) | Items per charging recipe batch | 2–32 | Up to 64 |
 | [Crafting Co-Processing Unit](#crafting-cpus-and-power) | Additional parallel operations per block | 2–8 | Up to 16 |
 | [Energy Cell](#crafting-cpus-and-power) | Stored energy | 3.2–102.4 million AE | Up to 819.2 million AE |
@@ -110,7 +110,9 @@ From left to right, the original AE2 Controller and Dense Smart Cable are follow
 |---|---|
 | ![Assembler with fourteen upgrade slots](docs/images/live-molecular_assembler.png) | ![IO Port with fourteen upgrade slots](docs/images/live-io_port.png) |
 
-**Growth Accelerators** give eligible adjacent blocks more growth attempts at AE2's configured interval. **Chargers** process stacks of recipe ingredients and charge powered tools individually. Use the usual right-click interaction or automation. JEI lists the installed charging recipes.
+**Growth Accelerators** spread growth attempts across AE2's configured interval. At the default 10 ticks, Allthemodium performs one or two attempts per tick for 16 total. Unobtainium delivers 32. For GeOre, place the accelerator against the budding block. A second accelerator on another face adds its own attempts. See [growth speeds, power and existing configurations](docs/Configuration.md#growth-accelerators).
+
+**Chargers** process stacks of recipe ingredients and charge powered tools individually. Use the usual right-click interaction or automation. JEI lists the installed charging recipes.
 
 ### ME Interfaces
 
@@ -167,7 +169,7 @@ Place two plain full-block AE2 Pattern Providers on either side of a copper bloc
 | ![Copper, Iron and Gold frame details](docs/images/metals.png) | ![Unobtainium, Vibranium and Allthemodium frame details](docs/images/alloys.png) |
 | Each tier doubles the number of crafts per batch. | Each tier adds a card slot. Extra cards speed up both processing and the press stroke. |
 
-To get started, put a copper block between two plain AE2 Inscribers in the middle row of a crafting grid. Fill both remaining rows with copper ingots. Connect AE power on a non-front face or supply FE. Insert a Logic Press and gold ingots to print your first pair of circuits. **Shift + right-click** with Acceleration Cards to install them.
+To get started, put a copper block between two plain AE2 Inscribers in the middle row of a crafting grid. Fill both remaining rows with copper ingots. Connect AE power on a non-front face or supply FE. Insert a Logic Press and gold ingots to print your first pair of circuits. **Shift + right-click** with Acceleration Cards to install them. Right-click with an AE2 quartz wrench to rotate the Inscriber. **Shift + right-click** with the wrench to return it, its cards and its contents to your inventory.
 
 | Tier | Crafts per batch | Card slots | Ticks per cycle with all cards |
 |---|---:|---:|---:|

@@ -12,7 +12,7 @@ record MachineInventory(CombinedInscriberEntity machine, Direction side) impleme
     @Override public int getSlots() { return 4; }
     @Override public int getSlotLimit(int slot) { return slot == 3 ? 64 : machine.inputLimit(); }
     @Override public ItemStack getStackInSlot(int slot) {
-        return slot >= 0 && slot < 4 && machine.visible(slot, side) ? machine.stack(slot) : ItemStack.EMPTY;
+        return !machine.isRemoved() && slot >= 0 && slot < 4 && machine.visible(slot, side) ? machine.stack(slot) : ItemStack.EMPTY;
     }
     @Override public boolean isItemValid(int slot, ItemStack stack) {
         return slot >= 0 && slot < 3 && machine.visible(slot, side) && machine.canPlaceItem(slot, stack);
@@ -27,7 +27,7 @@ record MachineInventory(CombinedInscriberEntity machine, Direction side) impleme
         return stack.copyWithCount(stack.getCount() - n);
     }
     @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        if (machine.isRemoved() || slot != 3 || amount <= 0 || !machine.visible(slot, side)) return ItemStack.EMPTY;
+        if (!machine.canExtractOutput() || slot != 3 || amount <= 0 || !machine.visible(slot, side)) return ItemStack.EMPTY;
         var out = machine.stack(3);
         return simulate ? out.copyWithCount(Math.min(amount, out.getCount())) : machine.removeItem(3, amount);
     }
@@ -52,4 +52,3 @@ record MachineInventory(CombinedInscriberEntity machine, Direction side) impleme
         return stack.isEmpty() || ingredient.test(stack);
     }
 }
-

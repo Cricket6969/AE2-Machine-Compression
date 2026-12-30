@@ -83,17 +83,18 @@ public final class TieredInterfaceMenu extends InterfaceMenu {
     }
 
     @Override public void doAction(ServerPlayer player, InventoryAction action, int id, long value) {
-        if (id >= 0 && id < slots.size() && !getSlot(id).isActive()) return;
+        if (id < 0 || id >= slots.size() || !getSlot(id).isActive()) return;
         super.doAction(player, action, id, value);
     }
 
     @Override public void clicked(int id, int button, ClickType type, Player player) {
-        if (id >= 0 && id < slots.size() && !getSlot(id).isActive()) return;
+        if (id >= slots.size() || id >= 0 && !getSlot(id).isActive()) return;
         super.clicked(id, button, type, player);
     }
 
     @Override public ItemStack quickMoveStack(Player player, int id) {
-        return getSlot(id).isActive() ? super.quickMoveStack(player, id) : ItemStack.EMPTY;
+        if (id < 0 || id >= slots.size() || !getSlot(id).isActive()) return ItemStack.EMPTY;
+        return super.quickMoveStack(player, id);
     }
 
     @Override protected boolean isValidQuickMoveDestination(Slot slot, ItemStack stack, boolean fromPlayer) {

@@ -71,6 +71,11 @@ recipeAE = 2000
 [copper_growth_accelerator]
 speedMultiplier = 12
 baseAE = 15
+bufferAE = 43210
+[iron_growth_accelerator]
+speedMultiplier = 64
+baseAE = 100000
+bufferAE = 1
 [copper_wireless_access_point]
 boosterSlots = 1
 bonusRange = 80

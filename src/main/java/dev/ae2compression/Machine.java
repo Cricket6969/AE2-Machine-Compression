@@ -96,8 +96,12 @@ public enum Machine {
                             : option(b, "transferMultiplier", 2 + i, 1, 256, "Multiplies the base transfer budget before cards.");
                 }
                 case GROWTH -> {
-                    speed = option(b, "speedMultiplier", 2 + i, 1, 64, "Multiplies growth attempts and power use.");
+                    speed = option(b, "speedMultiplier", new int[]{2,3,4,6,8,12,16,24,32}[i], 1, 64,
+                            "Growth attempts per eligible neighbor spread across each AE2 growth interval.");
                     energy = option(b, "baseAE", 8, 1, 100000, "AE per tick before the speed multiplier.");
+                    capacity = option(b, "bufferAE", 0, 0, 2_000_000_000,
+                            "Local energy capacity in AE. Zero stores 200 ticks of power at the configured speed and cost."
+                                    + " Always holds at least one full growth interval.");
                 }
                 case CHARGER -> {
                     speed = option(b, "speedMultiplier", 2 + i, 1, 64, "Multiplies powered item charging and recipe attempts.");

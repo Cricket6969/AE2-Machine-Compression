@@ -47,7 +47,7 @@ final class InscriberPower implements IEnergyStorage {
     @Override public int getMaxEnergyStored() { return toFE(capacity()); }
     @Override public boolean canExtract() { return false; }
     @Override public int extractEnergy(int amount, boolean simulate) { return 0; }
-    @Override public boolean canReceive() { return owner.tier().active(); }
+    @Override public boolean canReceive() { return !owner.isRemoved() && owner.tier().active(); }
     @Override public int receiveEnergy(int amount, boolean simulate) {
         if (!canReceive()) return 0;
         int accepted = Math.clamp(amount, 0, toFE(capacity() - stored));

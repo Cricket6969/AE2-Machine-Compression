@@ -307,6 +307,27 @@ public class MachineTests {
     }
 
     @GameTest(template = "empty")
+    public static void exportDuringNeighborPull(GameTestHelper h) {
+        var be = place(h, Tier.NETHERITE, 0);
+        be.setItem(3, AEItems.LOGIC_PROCESSOR_PRINT.stack(37));
+        var pipe = be.itemsFor(Direction.EAST);
+        var target = new net.neoforged.neoforge.items.ItemStackHandler(1) {
+            @Override public int getSlotLimit(int slot) { return 11; }
+            @Override protected void onContentsChanged(int slot) {
+                h.assertTrue(pipe.extractItem(3, 37, true).isEmpty()
+                        && pipe.extractItem(3, 37, false).isEmpty()
+                        && !be.canTakeItemThroughFace(3, be.stack(3), Direction.EAST),
+                        "Neighbor retrieved prints already reserved for export");
+            }
+        };
+        be.exportTo(target);
+        h.assertTrue(ItemStack.matches(target.getStackInSlot(0), AEItems.LOGIC_PROCESSOR_PRINT.stack(11))
+                && ItemStack.matches(pipe.extractItem(3, 64, false), AEItems.LOGIC_PROCESSOR_PRINT.stack(26))
+                && be.stack(3).isEmpty(), "Partial export lost its remainder or stayed locked");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void orientationAndExport(GameTestHelper h) {
         var be = place(h, Tier.DIAMOND, 0);
         be.setSeparateSides(true);

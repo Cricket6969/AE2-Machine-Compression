@@ -45,7 +45,7 @@ channels = 68
 
 ### Default values
 
-The IO Port, Charger and Growth Accelerator share the multiplier column. IO Ports and Assemblers share the upgrade count. Each can be configured independently.
+The IO Port and Charger share the multiplier column. IO Ports and Assemblers share the upgrade count. Each can be configured independently.
 
 | Tier | Drive cells | Assembler speed | Upgrades | Multiplier | Charger batch | Extra range | Booster slots |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -59,13 +59,36 @@ The IO Port, Charger and Growth Accelerator share the multiplier column. IO Port
 | Vibranium | 90 | 140% | 13 | 9× | 48 | +128 | 9 |
 | Unobtainium | 100 | 145% | 14 | 10× | 64 | +144 | 10 |
 
+### Growth Accelerators
+
+Each attempt applies a random tick to every eligible block sharing a face with the accelerator. The target decides whether growth succeeds. The machine spreads its attempts over AE2's growth interval and staggers the timing by position. The table uses AE2's default 10-tick interval and standard power settings.
+
+| Tier | Attempts per interval | Attempts per tick | Grid draw (AE/t) | Local buffer (AE) |
+|---|---:|---:|---:|---:|
+| Copper | 2 | 0–1 | 16 | 3,200 |
+| Iron | 3 | 0–1 | 24 | 4,800 |
+| Gold | 4 | 0–1 | 32 | 6,400 |
+| Diamond | 6 | 0–1 | 48 | 9,600 |
+| Emerald | 8 | 0–1 | 64 | 12,800 |
+| Netherite | 12 | 1–2 | 96 | 19,200 |
+| Allthemodium | 16 | 1–2 | 128 | 25,600 |
+| Vibranium | 24 | 2–3 | 192 | 38,400 |
+| Unobtainium | 32 | 3–4 | 256 | 51,200 |
+
+Each `[<tier>_growth_accelerator]` section has three settings.
+
+- `speedMultiplier` (1–64) sets the number of attempts per interval. Defaults are in the table.
+- `baseAE` (1–100,000, default 8) sets the cost before multiplying by speed. A powered ME grid pays the full draw directly, so the local buffer can read zero. On local power, one attempt costs `baseAE × interval`. Missed attempts do not accumulate during outages.
+- `bufferAE` (0–2,000,000,000, default 0) sets local capacity. Zero automatically stores 200 ticks of power at the configured speed and cost. An explicit capacity reserves at least one full interval of work.
+
+**Upgrading an existing pack** preserves saved multipliers. To adopt the faster tiers, change only the Growth Accelerator `speedMultiplier` entries from Diamond through Unobtainium to the values above. Alternatively remove those six keys and let NeoForge regenerate their defaults. Restart with matching client and server settings.
+
 ### Limits and behavior
 
 - **ME Drive** — `cellSlots` accepts 1–100. AE2 handles cell types, idle draw and priority. Reducing capacity moves displaced cells into free slots. Remaining cells return to the player when the menu opens or drop when the block breaks.
 - **Molecular Assembler** — `speedPercent` accepts 1–1000. The first five Acceleration Cards follow AE2's 10, 13, 17, 20, 25 and 50 progress per tick for zero through five cards. Each further card adds two before applying the percentage. A recipe takes 100 progress. Paid surplus carries into subsequent work during operation, up to one completed craft per tick. Output congestion and pattern delivery can reduce throughput. `energyPercent` accepts 1–10000 and defaults to 100% of the AE2 energy cost per unit of progress.
 - **ME IO Port** — `transferMultiplier` accepts 1–256. The base budget is 256 operations per transfer call times this multiplier. The first three Acceleration Cards double the budget successively. Every subsequent card adds four times the scaled base. AE2 controls transfer units, energy costs and scheduling.
 - **Both upgrade panels** — `upgradeSlots` accepts 0–32. A Redstone Card takes one IO Port slot. If you reduce the slot count, excess saved cards remain recoverable by restoring capacity or breaking the block.
-- **Growth Accelerator** — `speedMultiplier` accepts 1–64. Each attempt applies a random tick to each eligible neighboring block at AE2's interval. `baseAE` accepts 1–100000 and defaults to 8 AE/t before multiplying by speed. With limited local energy, the machine runs only as many attempts as it can afford.
 - **Charger** — `speedMultiplier` and `batchSize` each accept 1–64. Recipe attempts retain AE2's 20% success chance. Each successful operation converts the entire batch for `recipeAE` per input (1–100000, default 1600 before AE2's power multiplier). Input and output must fit a single stack. Remove and reinsert oversized batches after reducing capacity. Powered items use the speed multiplier and their native charging rates.
 - **Wireless Access Point** — `boosterSlots` accepts 1–10. `bonusRange` adds 0–100000 blocks to AE2's base range. `energyPercent` accepts 1–10000 and defaults to 100. Boosters are counted across slots, then evaluated in groups of up to 64 using AE2's range and idle power curves. Base range and base power apply once. With stock AE2 settings a full group adds 512 blocks and 4096 AE/t. Reducing capacity leaves excess stacks available for removal with no range benefit.
 

@@ -1,6 +1,8 @@
 package dev.ae2compression;
 
 import java.util.EnumSet;
+import java.util.List;
+import appeng.blockentity.AEBaseBlockEntity;
 import appeng.api.networking.*;
 import appeng.api.orientation.BlockOrientation;
 
@@ -17,13 +19,14 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-public final class CombinedInscriberEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IInWorldGridNodeHost, IUpgradeableObject {
+public final class CombinedInscriberEntity extends AEBaseBlockEntity implements WorldlyContainer, MenuProvider, IInWorldGridNodeHost, IUpgradeableObject {
     final IManagedGridNode node = GridHelper.createManagedNode(this, (owner, gridNode) -> owner.markDirty())
             .setInWorldNode(true).setIdlePowerUsage(0);
     final InscriberPower energy = new InscriberPower(this);
@@ -35,6 +38,7 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
     private final Tier tier;
     private Direction facing;
     private boolean autoExport, separate;
+    private boolean exporting;
     private int batch, progress, pressStep, paidTicks;
     private final MachineConfig config;
     private int pressStride = 1;
@@ -81,6 +85,8 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
 
     public Tier tier() { return tier; }
     public int cardSlots() { return configuredSlots; }
+    // Query the native cached count even while public upgrade insertion is locked.
+    int installedCards() { return upgrades.getInstalledUpgrades(AEItems.SPEED_CARD); }
     public int capacity() { return config.batch.get(); }
     int pressStride() { return pressStride; }
     public int batch() { return batch; }
@@ -88,7 +94,7 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
     public int pressStep() { return pressStep; }
     // AE2's UpgradeCardItem handles alternate use and returns the remainder to the correct hand.
     @Override public IUpgradeInventory getUpgrades() {
-        return !tier.active() || locked() ? UpgradeInventories.empty() : upgrades;
+        return isRemoved() || !tier.active() || locked() ? UpgradeInventories.empty() : upgrades;
     }
     public ItemStack stack(int i) {
         if (i < 4) return stacks.get(i);
@@ -164,7 +170,7 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
             // Capture the return speed too. Cards can be removed after the output appears.
             pressStride = config.pressTicks.get() == 0 ? work.pressStride() : 16 / config.pressTicks.get();
             pressStep = 1;
-            int cards = upgrades.getInstalledUpgrades(AEItems.SPEED_CARD);
+            int cards = installedCards();
             if (cards > 7 && config.pressTicks.get() == 0) {
                 // Seven cards take three ticks. Average 21/cards ticks at normal
                 // processing time, carrying fractions across cycles. At most one
@@ -220,9 +226,23 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
             if (!level.hasChunkAt(pos)) continue;
             var target = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side.getOpposite());
             if (target == null) continue;
+            exportTo(target);
+            if (stack(3).isEmpty() || isRemoved()) return;
+        }
+    }
+
+    boolean canExtractOutput() { return !isRemoved() && !exporting; }
+
+    void exportTo(IItemHandler target) {
+        if (!canExtractOutput() || stack(3).isEmpty()) return;
+        // A neighbor can synchronously pull from us inside its insertion callback.
+        // Reserve the offered stack until the neighbor returns the unaccepted portion.
+        exporting = true;
+        try {
             var remaining = ItemHandlerHelper.insertItemStacked(target, stack(3).copy(), false);
             if (remaining.getCount() < stack(3).getCount()) setItem(3, remaining);
-            if (stack(3).isEmpty()) return;
+        } finally {
+            exporting = false;
         }
     }
 
@@ -248,15 +268,15 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
         return visible(slot, face) && stack(slot).getCount() < inputLimit && canPlaceItem(slot, item);
     }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return slot == 3 && visible(slot, side);
+        return canExtractOutput() && slot == 3 && visible(slot, side);
     }
     @Override public boolean canPlaceItem(int slot, ItemStack item) {
-        if (!tier.active() || locked() || slot < 0 || slot >= getContainerSize() || slot == 3 || item.isEmpty()) return false;
+        if (isRemoved() || !tier.active() || locked() || slot < 0 || slot >= getContainerSize() || slot == 3 || item.isEmpty()) return false;
         if (slot >= 4) return slot < 4 + configuredSlots && AEItems.SPEED_CARD.is(item)
-                && upgrades.getInstalledUpgrades(AEItems.SPEED_CARD) < config.cards.get();
+                && installedCards() < config.cards.get();
         return level != null && MachineInventory.accepts(this, slot, item);
     }
-    @Override public boolean canTakeItem(Container dest, int slot, ItemStack item) { return slot == 3 || !locked(); }
+    @Override public boolean canTakeItem(Container dest, int slot, ItemStack item) { return slot == 3 ? canExtractOutput() : !isRemoved() && !locked(); }
     @Override public int getMaxStackSize() { return 64; }
     @Override public int getContainerSize() { return 4 + configuredSlots + overflow.size(); }
     @Override public boolean isEmpty() { return upgrades.isEmpty() && overflow.stream().allMatch(ItemStack::isEmpty) && stacks.stream().allMatch(ItemStack::isEmpty); }
@@ -294,7 +314,25 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
         if (i >= 4) return upgrades.extractItem(i - 4, 1, false);
         return ContainerHelper.takeItem(stacks, i);
     }
-    @Override public void clearContent() { stacks.clear(); overflow.clear(); upgrades.clear(); reset(); }
+    @Override protected Item getItemFromBlockEntity() { return getBlockState().getBlock().asItem(); }
+
+    // AE2's wrench collects drops, clears the inventory, then removes the block.
+    // Use the physical slots even during a locked batch or after a capacity reduction.
+    @Override public void addAdditionalDrops(Level world, BlockPos pos, List<ItemStack> drops) {
+        super.addAdditionalDrops(world, pos, drops);
+        for (int i = 0; i < getContainerSize(); i++) {
+            var item = stack(i);
+            if (!item.isEmpty()) drops.add(item.copy());
+        }
+    }
+
+    @Override public void clearContent() {
+        stacks.clear();
+        // Keep indices valid until any open menus have closed.
+        java.util.Collections.fill(overflow, ItemStack.EMPTY);
+        upgrades.clear();
+        reset();
+    }
     @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
     @Override public InscriberMenu createMenu(int id, Inventory inv, Player player) { return new InscriberMenu(id, inv, this); }
@@ -340,7 +378,7 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
         upgrades.readFromNBT(data, "Cards", lookup);
         for (int i = 0; i < 4; i++) stacks.set(i, ItemStack.parseOptional(lookup, data.getCompound("Slot" + i)));
     }
-    @Override protected void saveAdditional(CompoundTag data, HolderLookup.Provider lookup) {
+    @Override public void saveAdditional(CompoundTag data, HolderLookup.Provider lookup) {
         super.saveAdditional(data, lookup);
         node.saveToNBT(data);
         // Keep the original save format with cards in slots 4 and up.
@@ -362,8 +400,8 @@ public final class CombinedInscriberEntity extends BlockEntity implements Worldl
         data.putInt("Stride", pressStride);
         if (locked() && work != null) data.put("Work", work.save(lookup));
     }
-    @Override protected void loadAdditional(CompoundTag data, HolderLookup.Provider lookup) {
-        super.loadAdditional(data, lookup);
+    @Override public void loadTag(CompoundTag data, HolderLookup.Provider lookup) {
+        super.loadTag(data, lookup);
         node.loadFromNBT(data);
         var items = NonNullList.withSize(4 + MachineConfig.MAX_CARDS, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(data, items, lookup);

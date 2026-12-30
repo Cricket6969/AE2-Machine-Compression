@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="CC0-1.0"
+[[mods]]
+modId="compressionchecks"
+version="1.0.0"
+displayName="Packaged addon checks"
+[[dependencies.compressionchecks]]
+modId="ae2compression"
+type="required"
+ordering="AFTER"
+side="BOTH"
+versionRange="[1.5.0-beta.1,)"
